@@ -15,7 +15,7 @@
     <!-- Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script>
@@ -2102,6 +2102,156 @@
             .cc-kpis, .cc-form-grid { grid-template-columns: minmax(0, 1fr); }
             .cc-timeline-inner { --cc-tl-label: 6.5rem; min-width: 30rem; }
         }
+        /* ---------- Fuel Assistant: Bezza refill planner ----------
+           Embedded from bezza-refill.html. The rules from `#tab15 .bz{margin:0}` on are the page's own, scoped to its
+           wrapper (.bz stands in for its <body> and :root). The ones above them undo what the app would otherwise pass in:
+           Tailwind's reset (borders, button padding and appearance), the number-input rule that hides the arrows, and
+           the body's font features, font smoothing and selection colour. With them the page renders as it does alone. */
+        #tab15 .bz{font-feature-settings:normal;-moz-osx-font-smoothing:auto}
+        #tab15 .bz,#tab15 .bz *,#tab15 .bz *::before,#tab15 .bz *::after{border-style:none;border-color:currentColor}
+        #tab15 .bz ::selection{background-color:Highlight;color:HighlightText}
+        #tab15 button{padding:1px 6px;appearance:auto}
+        #tab15 input{padding:1px 2px}
+        #tab15 input[type=number]{-moz-appearance:auto;appearance:auto}
+        #tab15 input[type=number]::-webkit-inner-spin-button{-webkit-appearance:inner-spin-button;margin:initial}
+        #tab15 .bz svg{vertical-align:baseline}
+        /* The page loads Space Grotesk at 500-700 only, so its two weight-400 captions are drawn with the 500 face.
+           The app also loads 400, so pin them to 500 here to look the same as the page on its own. */
+        #tab15 #bz-app summary span,#tab15 #bz-app .step output span{font-weight:500}
+        /* The page fills its own window; inside the app it sits as one rounded panel. On phones it runs edge to edge
+           over the app's 1rem side padding, so its column is as wide as when the page is opened on its own. */
+        #tab15 .bz{border-radius:24px}
+        @media (max-width: 640px) {
+            #tab15 #bz-app{margin-inline:-1rem;border-radius:0}
+        }
+        #tab15 .bz{color-scheme:dark;--bg:#0a0b0d;--card:#141619;--card2:#1c1f24;--line:#262a30;--ink:#f2f4f7;--mut:#8e949e;--off:#25282e;--or:#ff6a2b;--orl:rgba(255,106,43,.14);--red:#ff453a;--redl:rgba(255,69,58,.13);--amb:#ffb340;--ok:#3ddbbd}
+        #tab15 .bz,#tab15 .bz *{box-sizing:border-box;min-width:0}
+        #tab15 .bz{margin:0}
+        #tab15 .bz{background:var(--bg) radial-gradient(130% 50% at 50% -8%,#1a2030 0,rgba(10,11,13,0) 62%) no-repeat;color:var(--ink);font:16px/1.45 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+        #tab15 .bz .page{max-width:520px;margin:0 auto;display:grid;gap:12px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(32px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+        #tab15 .bz .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px 6px}
+        #tab15 .bz h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.1}
+        #tab15 .bz .bar p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+        #tab15 .bz .chip{font-size:13px;font-weight:500;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:7px 12px;white-space:nowrap}
+        #tab15 .bz .num,#tab15 .bz h1,#tab15 .bz .lit,#tab15 .bz .rm,#tab15 .bz .tab b,#tab15 .bz .tab .amt,#tab15 .bz .q .k,#tab15 .bz .duo b,#tab15 .bz .cl b,#tab15 .bz .lr .k,#tab15 .bz .lr .r,#tab15 .bz .step output,#tab15 .bz .seg button b,#tab15 .bz .chip,#tab15 .bz summary,#tab15 .bz .gives b,#tab15 .bz .tol{font-family:'Space Grotesk',system-ui,sans-serif}
+        #tab15 .bz .tol{display:inline-flex;flex-direction:column;justify-content:center;gap:1px;font-size:11px;font-weight:600;line-height:1;color:var(--mut);margin-left:4px;vertical-align:middle;letter-spacing:0;text-align:left;font-variant-numeric:tabular-nums}
+        #tab15 .bz .tol i{font-style:normal;white-space:nowrap}
+        #tab15 .bz .pm{font-weight:500;color:var(--mut);margin-right:.04em}
+        #tab15 .bz .lit .pm{font-size:.6em;vertical-align:.12em}
+        #tab15 .bz .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px}
+        #tab15 .bz .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+        #tab15 .bz .lbl{font-size:13px;color:var(--mut);margin:0;font-weight:500}
+        #tab15 .bz .status{font-size:13px;font-weight:600;color:var(--tone);background:color-mix(in srgb,var(--tone) 14%,transparent);border-radius:99px;padding:6px 11px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:color .3s,background .3s}
+        #tab15 .bz .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+        #tab15 .bz .dial{position:relative;aspect-ratio:320/178;margin:10px 0 0}
+        #tab15 .bz .dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+        #tab15 .bz .sg{fill:var(--off);cursor:pointer;transition:fill .35s ease,stroke .35s ease;stroke:transparent;stroke-width:2}
+        #tab15 .bz .sg.r{fill:var(--redl)}
+        #tab15 .bz .sg.on{fill:var(--ink)}
+        #tab15 .bz .sg.on.r{fill:var(--red)}
+        #tab15 .bz .sg.gh{fill:var(--orl);stroke:var(--or);stroke-dasharray:5 4}
+        #tab15 .bz .sg.pulse{animation:pulse 1.4s ease-in-out infinite}
+        @keyframes pulse{50%{opacity:.35}}
+        #tab15 .bz .read{position:absolute;left:0;right:0;bottom:0;text-align:center;pointer-events:none}
+        #tab15 .bz .lit{font-size:clamp(44px,13vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+        #tab15 .bz .lit small{font-size:.38em;font-weight:500;color:var(--mut);letter-spacing:0;margin-left:3px}
+        #tab15 .bz .sub{font-size:13px;color:var(--mut);margin-top:6px}
+        #tab15 .bz .sub b{color:var(--ink);font-weight:600}
+        #tab15 .bz .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:6px 4% 0}
+        #tab15 .bz .ends span:first-child{color:var(--red)}
+        #tab15 .bz .warn{display:none;align-items:center;gap:10px;margin-top:14px;padding:11px 14px;border-radius:14px;font-size:13px;font-weight:600;color:var(--wc);background:color-mix(in srgb,var(--wc) 12%,transparent);border:1px solid color-mix(in srgb,var(--wc) 35%,transparent)}
+        #tab15 .bz .warn.show{display:flex;animation:rise .35s ease}
+        #tab15 .bz .warn i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;animation:pulse 1.4s ease-in-out infinite}
+        #tab15 .bz .step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:10px;margin-top:14px}
+        #tab15 .bz .step button{height:56px;border-radius:18px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:500 26px/1 'DM Sans',sans-serif;cursor:pointer;transition:transform .12s,background .2s}
+        #tab15 .bz .step button:active{transform:scale(.94)}
+        #tab15 .bz .step button:disabled{opacity:.35}
+        #tab15 .bz .step output{text-align:center;font-size:16px;font-weight:600}
+        #tab15 .bz .step output span{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+        #tab15 .bz button:focus-visible,#tab15 .bz input:focus-visible,#tab15 .bz select:focus-visible,#tab15 .bz summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+        #tab15 .bz .rec{background:linear-gradient(160deg,#1d2027,#121418);position:relative;overflow:hidden}
+        #tab15 .bz .rec::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--tone) 28%,transparent),transparent 70%);transition:background .4s;pointer-events:none}
+        #tab15 .bz .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px;position:relative;z-index:1}
+        #tab15 .bz .tab{min-height:84px;text-align:left;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut);padding:10px 12px;font:500 13px/1.3 'DM Sans',sans-serif;cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s,transform .12s}
+        #tab15 .bz .tab b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+        #tab15 .bz .tab .amt{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .25s}
+        #tab15 .bz .tab[aria-selected=true]{border-color:var(--or);background:var(--orl);color:var(--ink);box-shadow:0 0 0 3px var(--orl)}
+        #tab15 .bz .tab[aria-selected=true] .amt{color:var(--or)}
+        #tab15 .bz .tab:active{transform:scale(.98)}
+        #tab15 .bz .swap{animation:rise .3s ease}
+        #tab15 .bz .rm{font-size:clamp(56px,17vw,76px);font-weight:700;letter-spacing:-.05em;line-height:1;margin:12px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+        #tab15 .bz .gives{margin:0;font-size:16px;color:var(--mut)}
+        #tab15 .bz .gives b{color:var(--ink);font-weight:600;white-space:nowrap}
+        #tab15 .bz .exact{margin:4px 0 0;font-size:13px;color:var(--mut)}
+        #tab15 .bz .exact b{color:var(--ink);font-weight:600;white-space:nowrap}
+        #tab15 .bz .meter{position:relative;height:8px;border-radius:99px;background:var(--off);overflow:hidden;margin:16px 0 0}
+        #tab15 .bz .meter i{position:absolute;top:0;bottom:0;border-radius:99px;transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
+        #tab15 .bz .mn{left:0;background:var(--ink)}
+        #tab15 .bz .ma{background:var(--or)}
+        #tab15 .bz .mr,#tab15 .bz .mt{width:2px!important;border-radius:0!important}
+        #tab15 .bz .mr{background:var(--red)}
+        #tab15 .bz .mt{background:var(--ok);top:-2px!important;bottom:-2px!important}
+        #tab15 .bz .why{margin:12px 0 0;font-size:13px;color:var(--mut)}
+        #tab15 .bz .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+        #tab15 .bz .duo div{background:rgba(255,255,255,.04);border-radius:14px;padding:10px 12px}
+        #tab15 .bz .duo b{display:block;font-size:16px;font-weight:600;white-space:nowrap;margin-top:2px}
+        #tab15 .bz .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:16px;padding:4px;margin-top:12px}
+        #tab15 .bz .seg button{min-height:52px;border:0;border-radius:12px;background:none;color:var(--mut);font:500 13px/1.2 'DM Sans',sans-serif;cursor:pointer;transition:background .25s,color .25s}
+        #tab15 .bz .seg button b{display:block;font-size:16px;font-weight:600;margin-top:2px}
+        #tab15 .bz .seg button[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+        #tab15 .bz .field{display:flex;align-items:center;gap:6px;height:48px;padding:0 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);transition:border-color .2s}
+        #tab15 .bz .field:focus-within{border-color:var(--or)}
+        #tab15 .bz .field span{font-size:13px;color:var(--mut);white-space:nowrap}
+        #tab15 .bz .field input{border:0;outline:0;background:none;color:var(--ink);font:600 16px 'DM Sans',sans-serif;width:4.5em;font-variant-numeric:tabular-nums}
+        #tab15 .bz .qg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+        #tab15 .bz .q{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px;align-content:start;transition:border-color .3s,box-shadow .3s}
+        #tab15 .bz .q.best{border-color:var(--or);box-shadow:0 0 0 3px var(--orl)}
+        #tab15 .bz .q.wide{grid-column:1/-1;grid-template-columns:minmax(0,9em) minmax(0,1fr);align-items:center;column-gap:14px}
+        #tab15 .bz .q .k{font-size:22px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+        #tab15 .bz .q .v{font-size:13px;color:var(--mut)}
+        #tab15 .bz .q .v b{color:var(--ink);font-weight:600;white-space:nowrap}
+        #tab15 .bz .q .mini{height:4px;border-radius:99px;background:var(--off);position:relative;overflow:hidden;margin-top:6px}
+        #tab15 .bz .q .mini i{position:absolute;top:0;bottom:0;transition:left .45s,width .45s}
+        #tab15 .bz .q .mini .n{left:0;background:var(--ink)}
+        #tab15 .bz .q .mini .a{background:var(--or)}
+        #tab15 .bz .tag{font-size:11px;font-weight:600;border-radius:99px;padding:3px 7px;vertical-align:3px;margin-left:6px;white-space:nowrap}
+        #tab15 .bz .t-best{background:var(--orl);color:var(--or)}
+        #tab15 .bz .t-low{background:var(--redl);color:var(--red)}
+        #tab15 .bz .t-over{background:rgba(255,179,64,.14);color:var(--amb)}
+        #tab15 .bz details.card{padding:0}
+        #tab15 .bz summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 18px;font-size:16px;font-weight:600}
+        #tab15 .bz summary::-webkit-details-marker{display:none}
+        #tab15 .bz summary span{font-size:13px;font-weight:400;color:var(--mut);margin-left:auto}
+        #tab15 .bz summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translateY(-2px);transition:transform .25s;flex:none}
+        #tab15 .bz details[open] summary::after{transform:rotate(225deg)}
+        #tab15 .bz .db{padding:0 18px 18px;animation:rise .3s ease}
+        @keyframes rise{from{opacity:0;transform:translateY(-4px)}}
+        #tab15 .bz .lr{display:grid;grid-template-columns:4.4em minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+        #tab15 .bz .lr:first-child{border-top:0;padding-top:2px}
+        #tab15 .bz .lr .k{font-weight:600;white-space:nowrap}
+        #tab15 .bz .lr .r{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+        #tab15 .bz .lr .s{grid-column:2/4;font-size:13px;color:var(--mut)}
+        #tab15 .bz .lr.hl .k,#tab15 .bz .lr.hl .r{color:var(--or)}
+        #tab15 .bz .calc{display:grid;gap:0}
+        #tab15 .bz .cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+        #tab15 .bz .cl:first-child{border-top:0;padding-top:2px}
+        #tab15 .bz .cl b{color:var(--ink);font-weight:600;font-size:16px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+        #tab15 .bz .cl em{grid-column:1/-1;font-style:normal}
+        #tab15 .bz .cl.tot b{color:var(--or)}
+        #tab15 .bz .set{display:grid;gap:10px}
+        #tab15 .bz .set label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;flex-wrap:wrap}
+        #tab15 .bz select{height:48px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:500 16px 'DM Sans',sans-serif;padding:0 10px;max-width:100%}
+        #tab15 .bz .scroll{overflow-x:auto}
+        #tab15 .bz table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+        #tab15 .bz th,#tab15 .bz td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+        #tab15 .bz th{font-weight:500;color:var(--mut)}
+        #tab15 .bz th:first-child,#tab15 .bz td:first-child{text-align:left}
+        #tab15 .bz tr.hl td{color:var(--or);font-weight:600}
+        #tab15 .bz .notes{font-size:13px;color:var(--mut);margin:0}
+        #tab15 .bz .notes p{margin:0 0 10px}
+        #tab15 .bz .notes b{color:var(--ink);font-weight:600}
+        #tab15 .bz footer{font-size:13px;color:var(--mut);text-align:center;padding:6px 8px 0}
+        @media(prefers-reduced-motion:reduce){#tab15 .bz,#tab15 .bz *,#tab15 .bz *::before,#tab15 .bz *::after{animation:none!important;transition:none!important}}
         @media (max-width: 1100px) {
             .epp-chart-grid { grid-template-columns: minmax(0, 1fr); }
         }
@@ -2281,6 +2431,7 @@
                     <label class="tab-visibility-option" for="showTab12"><input id="showTab12" type="checkbox" data-tab-id="tab12"><span data-i18n="tab_car_loan">Car Loan</span></label>
                     <label class="tab-visibility-option" for="showTab13"><input id="showTab13" type="checkbox" data-tab-id="tab13"><span data-i18n="tab_homestay">Homestay Quotation</span></label>
                     <label class="tab-visibility-option" for="showTab14"><input id="showTab14" type="checkbox" data-tab-id="tab14"><span data-i18n="tab_cc_tracker">Card Commitments</span></label>
+                    <label class="tab-visibility-option" for="showTab15"><input id="showTab15" type="checkbox" data-tab-id="tab15"><span data-i18n="tab_fuel">Fuel Assistant</span></label>
                 </div>
                 <button id="btnTheme" type="button" onclick="toggleTheme()" class="icon-btn is-square" aria-label="Switch between light and dark mode">
                     <i class="fa-solid fa-moon" id="iconTheme" aria-hidden="true"></i>
@@ -2322,6 +2473,7 @@
                     <option value="tab12" data-i18n="tab_car_loan" hidden>Car Loan</option>
                     <option value="tab13" data-i18n="tab_homestay" hidden>Homestay Quotation</option>
                     <option value="tab14" data-i18n="tab_cc_tracker" hidden>Card Commitments</option>
+                    <option value="tab15" data-i18n="tab_fuel" hidden>Fuel Assistant</option>
                 </select>
                 <button type="button" onclick="switchTab('tab1')" id="btnTab1" class="nav-tab is-active" aria-current="page">
                     <i class="fa-solid fa-wallet" aria-hidden="true"></i><span data-i18n="tab_salary">Agihan Gaji</span>
@@ -2364,6 +2516,9 @@
                 </button>
                 <button type="button" onclick="switchTab('tab14')" id="btnTab14" class="nav-tab" hidden>
                     <i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span data-i18n="tab_cc_tracker">Card Commitments</span>
+                </button>
+                <button type="button" onclick="switchTab('tab15')" id="btnTab15" class="nav-tab" hidden>
+                    <i class="fa-solid fa-gas-pump" aria-hidden="true"></i><span data-i18n="tab_fuel">Fuel Assistant</span>
                 </button>
             </div>
         </nav>
@@ -4170,6 +4325,102 @@
             </div>
         </div>
 
+        <div id="tab15" class="tab-content hidden">
+            <!-- Bezza refill planner, embedded from bezza-refill.html; .bz stands in for its <body> -->
+            <div class="bz" id="bz-app">
+                <div class="page">
+                  <header class="bar">
+                    <div><h1>Bezza</h1><p>Fuel · 36 L tank · ± gauge tolerance</p></div>
+                    <span class="chip" id="pchip">RON95</span>
+                  </header>
+
+                  <section class="card" id="gauge-card" aria-label="Fuel gauge">
+                    <div class="row"><span class="status" id="status"></span><span class="lbl" id="tol-lbl"></span></div>
+                    <div class="dial">
+                      <svg viewBox="0 0 320 178" id="dial" aria-hidden="true"></svg>
+                      <div class="read"><div class="lit"><span class="pm" aria-label="about">±</span><span id="lit">0</span><small>L</small></div><div class="sub" id="pct"></div></div>
+                    </div>
+                    <div class="ends"><span>E</span><span>F</span></div>
+                    <div class="warn" id="warn" role="alert"><i></i><span id="warn-t"></span></div>
+                    <div class="step">
+                      <button id="dn" aria-label="One bar fewer">−</button>
+                      <output id="bars" aria-live="polite"></output>
+                      <button id="up" aria-label="One bar more">+</button>
+                    </div>
+                  </section>
+
+                  <section class="card rec" id="rec">
+                    <div class="tabs" role="tablist" aria-label="Refill target">
+                      <button class="tab" role="tab" id="tab-full" data-k="full" aria-selected="true" aria-controls="rec-body"></button>
+                      <button class="tab" role="tab" id="tab-daily" data-k="daily" aria-selected="false" aria-controls="rec-body"></button>
+                    </div>
+                    <div id="rec-body" role="tabpanel" aria-live="polite">
+                    <div class="row"><p class="lbl">Recommended refill</p><span class="lbl" id="rec-tag"></span></div>
+                    <div class="rm" id="rm">RM0</div>
+                    <p class="gives" id="gives"></p>
+                    <p class="exact" id="exact"></p>
+                    <div class="meter" id="meter"></div>
+                    <p class="why" id="why"></p>
+                    <div class="duo" id="duo"></div>
+                    </div>
+                  </section>
+
+                  <details class="card" id="calc-d">
+                    <summary>Calculation <span id="calc-sum"></span></summary>
+                    <div class="db calc" id="calc"></div>
+                  </details>
+
+                  <section class="card" id="price-card">
+                    <div class="row">
+                      <p class="lbl">Price per litre</p>
+                      <label class="field" for="price"><span>RM</span><input id="price" type="number" inputmode="decimal" step="0.01" min="0.5" max="10" aria-label="Price per litre in RM"></label>
+                    </div>
+                    <div class="seg" id="fuels"></div>
+                  </section>
+
+                  <section class="card" id="quick">
+                    <div class="row"><p class="lbl">Quick refill</p><span class="lbl" id="q-tol">Tank after</span></div>
+                    <div class="qg" id="qg"></div>
+                  </section>
+
+                  <details class="card" id="levels">
+                    <summary>Fill to a level <span id="lv-sum"></span></summary>
+                    <div class="db" id="lv"></div>
+                  </details>
+
+                  <details class="card" id="assume">
+                    <summary>Assumptions <span>Target, reserve, fuel use</span></summary>
+                    <div class="db">
+                      <div class="set">
+                        <label>Full-tank target<select id="target"><option value="0.9">90% · 32.4 L</option><option value="0.93">93% · 33.5 L</option><option value="0.95">95% · 34.2 L</option></select></label>
+                        <label>Reserve (last bar)<span class="field"><input id="res" type="number" step="0.5" min="3" max="8" inputmode="decimal"><span>L</span></span></label>
+                        <label>Fuel use<span class="field"><input id="cons" type="number" step="0.1" min="3" max="12" inputmode="decimal"><span>L/100 km</span></span></label>
+                        <label>Read a bar as<select id="mode"><option value="mid">Middle of bar</option><option value="low">Bottom (cautious)</option></select></label>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="card" id="mapd">
+                    <summary>Bar-to-litre map <span>8 bars</span></summary>
+                    <div class="db scroll"><table><thead><tr><th>Bars</th><th>Litres (est.)</th><th>Tank</th></tr></thead><tbody id="map"></tbody></table></div>
+                  </details>
+
+                  <details class="card" id="how">
+                    <summary>How it’s calculated</summary>
+                    <div class="db notes">
+                      <p><b>Bars to litres.</b> The last bar is a separate reserve (5 L by default). The other 31 L are split evenly over bars 2–8, about 4.43 L each, so 8 bars covers roughly 31.6–36 L. A reading uses the middle of its bar, or the bottom in cautious mode.</p>
+                      <p><b>Targets.</b> Full tank aims for 8 bars at 95% (34.2 L), leaving a little headroom below the brim. Daily aims for the middle of bar 7: reserve + 5.5 × bar size, about 29.4 L (82%) with the default 5 L reserve, so the gauge settles on 7 bars and you keep a practical buffer above reserve.</p>
+                      <p><b>RM amount.</b> (Target litres − estimated litres) × price per litre, rounded up to the next whole ringgit. Rounding adds less than RM1, under 0.5 L at BUDI95 prices. If you are within 0.5 L of the target, the page treats you as already there, because that is smaller than the gauge can show.</p>
+                      <p><b>Prices.</b> MOF prices for 26 Nov – 2 Dec 2026: RON95 BUDI95 RM1.99 (eligible Malaysians, monthly quota applies), unsubsidised RON95 RM3.47, RON97 RM3.75. Unsubsidised prices change every Wednesday, so edit the price to match the pump.</p>
+                    </div>
+                  </details>
+
+                  <footer>Bar-to-litre figures are assumptions, not Perodua specifications.</footer>
+                </div>
+
+            </div>
+        </div>
+
         <dialog id="ccConfirmDialog" class="admin-dialog" aria-labelledby="ccConfirmTitle" aria-describedby="ccConfirmMessage">
             <form id="ccConfirmForm" class="glass-card shadow-soft">
                 <div class="flex items-center gap-3 mb-6">
@@ -4293,7 +4544,7 @@
         // and like every other module the public sees one once the admin ticks it. The page is static, so
         // an unticked module is only kept out of the public UI; its markup still ships to every browser.
         // Do not rely on it to protect real secrets.
-        const ADMIN_TAB_IDS = ['tab4', 'tab7', 'tab8', 'tab9', 'tab10', 'tab11', 'tab12', 'tab13', 'tab14'];
+        const ADMIN_TAB_IDS = ['tab4', 'tab7', 'tab8', 'tab9', 'tab10', 'tab11', 'tab12', 'tab13', 'tab14', 'tab15'];
         // Only a salted PBKDF2-SHA-256 hash of the passcode ships with the page. The many rounds make
         // each guess slow to test, but a short passcode can still be found by trying common ones.
         const ADMIN_PASSCODE = {
@@ -5050,6 +5301,7 @@
                 hs_quote_nights: "Tempoh",
                 hs_quote_issued: "Tarikh sebut harga: {date}",
                 tab_cc_tracker: "Komitmen Kad",
+                tab_fuel: "Pembantu Minyak",
                 cc_form_add: "Tambah pembelian",
                 cc_form_edit: "Kemas kini pembelian",
                 cc_name: "Item",
@@ -5899,6 +6151,7 @@
                 hs_quote_nights: "Length of stay",
                 hs_quote_issued: "Quoted on {date}",
                 tab_cc_tracker: "Card Commitments",
+                tab_fuel: "Fuel Assistant",
                 cc_form_add: "Add purchase",
                 cc_form_edit: "Edit purchase",
                 cc_name: "Item",
@@ -13593,6 +13846,232 @@
             });
             // tab 1 is active by default
         };
+    </script>
+    <script>
+// Fuel Assistant tab: the Bezza refill planner from bezza-refill.html. It runs inside a function so its names
+// (render, model, $ ...) stay out of the app's global scope, and it sets --tone on its own wrapper instead of
+// <html>, because the app uses --tone for other cards.
+(() => {
+const CAP = 36, BARS = 8;
+// MOF prices, 26 Nov – 2 Dec 2026
+const FUELS = [
+  {id:'budi', p:1.99, n:'BUDI95'},
+  {id:'ron95', p:3.47, n:'RON95'},
+  {id:'ron97', p:3.75, n:'RON97'}
+];
+const TARGETS = [0.9, 0.93, 0.95];
+const TONE = {bad:'var(--red)', warn:'var(--amb)', mid:'var(--or)', ok:'var(--ok)'};
+const clamp = (x,a,b) => Math.min(b, Math.max(a, x));
+const num = (v,d,a,b) => { const x = Number(v); return Number.isFinite(x) ? clamp(x,a,b) : d; };
+const L = x => x.toFixed(1) + ' L';
+const L2 = x => x.toFixed(2) + ' L';
+const RM = x => 'RM' + x.toFixed(2);
+const P = x => Math.round(x * 100) + '%';
+const $ = id => document.getElementById(id);
+// stacked tolerance: + on top, − below
+const tol = (up, dn, d = 1, u = '') => `<span class="tol" aria-label="plus ${up.toFixed(d)}, minus ${dn.toFixed(d)}${u}"><i>+${up.toFixed(d)}</i><i>−${dn.toFixed(d)}</i></span>`;
+const plural = n => n + ' bar' + (n === 1 ? '' : 's');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let S = {bars:3, price:1.99, reserve:5, cons:6, mode:'mid', custom:60, target:0.95, tab:'full'};
+try {
+  const v = JSON.parse(localStorage.getItem('bezzaRefill') || '{}');
+  S.bars = Math.round(num(v.bars,3,1,8)); S.price = num(v.price,1.99,0.5,10);
+  // last week's presets → this week's prices
+  if (Math.abs(S.price - 3.72) < 0.001) S.price = 3.47;
+  if (Math.abs(S.price - 4.00) < 0.001) S.price = 3.75;
+  S.reserve = num(v.reserve,5,3,8); S.cons = num(v.cons,6,3,12);
+  S.mode = v.mode === 'low' ? 'low' : 'mid'; S.custom = num(v.custom,60,1,500);
+  // full-tank target now defaults to 95%; stored under a new key so the old 93% default doesn't carry over
+  S.target = TARGETS.includes(Number(v.fullT)) ? Number(v.fullT) : 0.95;
+  S.tab = v.tab === 'daily' ? 'daily' : 'full';
+} catch (e) {}
+const save = () => { try { const o = {...S, fullT: S.target}; delete o.target; localStorage.setItem('bezzaRefill', JSON.stringify(o)); } catch (e) {} };
+
+// ---- fuel model ----
+// Bar 1 = reserve (0 → R litres). Bars 2–8 share the remaining (36 − R) litres equally.
+function model() {
+  const R = S.reserve, step = (CAP - R) / 7;
+  const band = n => n <= 1 ? [0, R] : [R + (n - 2) * step, R + (n - 1) * step];
+  const [lo, hi] = band(S.bars);
+  const est = S.mode === 'low' ? (S.bars === 1 ? R * 0.3 : lo) : (lo + hi) / 2;
+  const tFull = S.target * CAP;            // 8 bars, default 95% = 34.2 L
+  const tDaily = R + 5.5 * step;           // middle of bar 7 (29.4 L with a 5 L reserve)
+  return {R, step, band, lo, hi, est, space: CAP - est, tFull, tDaily};
+}
+const TGT = {
+  full: {name:'Full tank', bars:8},
+  daily: {name:'Daily', bars:7}
+};
+const barsFor = (l, m) => l <= 0.05 ? 0 : l <= m.R ? 1 : clamp(Math.ceil((l - m.R) / m.step - 1e-9) + 1, 1, BARS);
+const km = (l, m) => Math.max(0, l - m.R) / S.cons * 100;
+const buy = (rm, m) => { const add = Math.min(rm / S.price, m.space); return {add, after: m.est + add, capped: rm / S.price > m.space + 1e-9}; };
+
+// Recommendation for one target ('full' = 8 bars at S.target, 'daily' = middle of bar 7).
+function recommend(m, kind) {
+  const n = S.bars, k = TGT[kind], tL = kind === 'daily' ? m.tDaily : m.tFull;
+  const need = Math.max(0, tL - m.est);
+  const exact = need * S.price;
+  const rm = need < 0.5 ? 0 : Math.ceil(exact - 1e-9);   // within 0.5 L = already at target
+  const b = buy(rm, m);
+  const tone = n === 1 ? 'bad' : n === 2 ? 'warn' : n <= 5 ? 'mid' : 'ok';
+  const status = n === 1 ? 'On reserve' : n === 2 ? 'Low fuel' : n <= 5 ? 'Top up soon' : n <= 7 ? 'Good to go' : 'Near full';
+  const goal = kind === 'daily' ? '7 bars with a practical buffer' : `a full 8 bars (${P(S.target)})`;
+  const why = rm === 0 ? (m.est > tL + 0.05 ? `Already above the ${k.name.toLowerCase()} target. Nothing to add.` : `At the ${k.name.toLowerCase()} target. Nothing to add.`)
+    : n === 1 ? `Refill now. This takes you off reserve to ${goal}.`
+    : n === 2 ? `One bar above reserve. Refill today to get back to ${goal}.`
+    : n <= 5 ? `Brings the gauge back to ${goal}.`
+    : `Optional. You have a comfortable margin; this restores ${goal}.`;
+  return {kind, name: k.name, tBars: k.bars, tL, tone, status, need, exact, rm, add: b.add, after: rm ? b.after : m.est, why};
+}
+
+// ---- dial ----
+const CX = 160, CY = 166, RO = 152, RI = 116, GAP = 1.6;
+const pt = (r, a) => { const t = a * Math.PI / 180; return (CX + r * Math.cos(t)).toFixed(2) + ' ' + (CY - r * Math.sin(t)).toFixed(2); };
+$('dial').innerHTML = Array.from({length: BARS}, (_, i) => {
+  const a0 = 180 - i * 22.5 - GAP, a1 = 180 - (i + 1) * 22.5 + GAP;
+  return `<path class="sg${i ? '' : ' r'}" data-n="${i + 1}" d="M${pt(RO, a0)} A${RO} ${RO} 0 0 1 ${pt(RO, a1)} L${pt(RI, a1)} A${RI} ${RI} 0 0 0 ${pt(RI, a0)} Z"/>`;
+}).join('');
+$('fuels').innerHTML = FUELS.map(f => `<button data-p="${f.p}" aria-pressed="false">${f.n}<b>${f.p.toFixed(2)}</b></button>`).join('');
+$('price').value = S.price.toFixed(2); $('res').value = S.reserve; $('cons').value = S.cons; $('mode').value = S.mode; $('target').value = String(S.target);
+
+function tween(el, to, fmt) {
+  const from = el._v ?? to; el._v = to;
+  if (calm || from === to) { el.innerHTML = fmt(to); return; }
+  const t0 = performance.now(), d = 380;
+  cancelAnimationFrame(el._raf);
+  const tick = t => { const k = Math.min(1, (t - t0) / d), e = 1 - (1 - k) ** 3; el.innerHTML = fmt(from + (to - from) * e); if (k < 1) el._raf = requestAnimationFrame(tick); };
+  el._raf = requestAnimationFrame(tick);
+}
+const meter = (m, after, mini, tL) => {
+  const now = m.est / CAP * 100, add = (after - m.est) / CAP * 100;
+  return mini ? `<i class="n" style="width:${now}%"></i><i class="a" style="left:${now}%;width:${add}%"></i>`
+    : `<i class="mn" style="width:${now}%"></i><i class="ma" style="left:${now}%;width:${add}%"></i><i class="mr" style="left:${m.R / CAP * 100}%"></i><i class="mt" style="left:calc(${tL / CAP * 100}% - 1px)"></i>`;
+};
+
+let lastTab = S.tab;
+function render(keepFocus) {
+  const m = model(), both = {full: recommend(m, 'full'), daily: recommend(m, 'daily')};
+  const r = both[S.tab], tone = TONE[r.tone], afterBars = r.rm ? barsFor(r.after, m) : S.bars;
+  const up = m.hi - m.est, dn = m.est - m.lo, kmT = x => x / S.cons * 100;
+
+  // target tabs: each shows its own amount so both can be compared at a glance
+  ['full', 'daily'].forEach(k => {
+    const x = both[k], el = $('tab-' + k);
+    el.setAttribute('aria-selected', S.tab === k);
+    el.tabIndex = S.tab === k ? 0 : -1;
+    el.innerHTML = `<b>${x.name} · ${x.tBars} bars</b>${P(x.tL / CAP)} · ${L(x.tL)}<span class="amt">RM${x.rm}</span>`;
+  });
+  if (lastTab !== S.tab && !calm) { const rb = $('rec-body'); rb.classList.remove('swap'); void rb.offsetWidth; rb.classList.add('swap'); }
+  lastTab = S.tab;
+  const fuel = FUELS.find(f => Math.abs(f.p - S.price) < 0.001);
+  $('bz-app').style.setProperty('--tone', tone);
+
+  // gauge
+  document.querySelectorAll('.sg').forEach(el => {
+    const n = +el.dataset.n;
+    el.classList.toggle('on', n <= S.bars);
+    el.classList.toggle('gh', n > S.bars && n <= afterBars);
+    el.classList.toggle('pulse', n === 1 && S.bars === 1);
+  });
+  $('status').textContent = r.status;
+  tween($('lit'), m.est, v => v.toFixed(1));
+  $('tol-lbl').textContent = S.mode === 'low' ? 'Cautious reading' : `±${up.toFixed(1)} L per bar reading`;
+  $('pct').innerHTML = `<b>${P(m.est / CAP)}</b> · ${m.lo.toFixed(1)}–${m.hi.toFixed(1)} L range`;
+  $('bars').innerHTML = `${plural(S.bars)}<span>${S.bars === 1 ? 'reserve' : 'tap the dial or use ±'}</span>`;
+  $('dn').disabled = S.bars <= 1; $('up').disabled = S.bars >= 8;
+  const w = $('warn');
+  w.classList.toggle('show', S.bars <= 2);
+  w.style.setProperty('--wc', S.bars === 1 ? 'var(--red)' : 'var(--amb)');
+  $('warn-t').textContent = S.bars === 1 ? 'On the reserve bar. Refill now.' : 'One bar above reserve. Refill today.';
+
+  // recommendation
+  $('rec-tag').textContent = `${r.name} · ${P(r.tL / CAP)}`;
+  tween($('rm'), r.rm, v => 'RM' + Math.round(v));
+  $('gives').innerHTML = r.rm
+    ? `+<b>${L(r.add)}</b> → <b>±${L(r.after)}</b> · <b>${P(r.after / CAP)}</b> · <b>${plural(afterBars)}</b>`
+    : `Tank at <b>${P(m.est / CAP)}</b> · no refill needed`;
+  $('exact').innerHTML = r.rm ? `Exact for ${L(r.tL)} (${P(r.tL / CAP)}): <b>${RM(r.exact)}</b> for <b>${L2(r.need)}</b>` : `Target ${L(r.tL)} · ${P(r.tL / CAP)}`;
+  $('meter').innerHTML = meter(m, r.after, false, r.tL);
+  $('why').textContent = r.why;
+  $('duo').innerHTML = `<div><span class="lbl">To reserve now</span><b>${S.bars === 1 ? 'On reserve' : Math.round(km(m.est, m)) + ' km' + tol(kmT(up), kmT(Math.min(dn, m.est - m.R)), 0, ' km')}</b></div>`
+    + `<div><span class="lbl">${r.rm ? 'After refill' : 'Full tank'}</span><b>${r.rm ? Math.round(km(r.after, m)) + ' km' + tol(kmT(Math.min(up, CAP - r.after)), kmT(dn), 0, ' km') : RM(m.space * S.price)}</b></div>`;
+
+  // worked calculation
+  const [tbLo, tbHi] = m.band(r.tBars);
+  $('calc-sum').textContent = `${r.name} · ` + (r.rm ? RM(r.exact) + ' → RM' + r.rm : 'RM0');
+  $('calc').innerHTML = [
+    ['Reserve (bar 1)', L(m.R), `Bars 2–8: (36 − ${m.R}) ÷ 7 = ${L2(m.step)} per bar`],
+    [`Gauge: ${plural(S.bars)}`, L2(m.est), `Bar range ${m.lo.toFixed(2)}–${m.hi.toFixed(2)} L, ${S.mode === 'low' ? 'cautious (bottom of bar)' : 'middle of bar'} · +${up.toFixed(2)} / −${dn.toFixed(2)} L`],
+    r.kind === 'daily'
+      ? [`Daily target: middle of bar 7`, L2(r.tL), `${m.R} + 5.5 × ${m.step.toFixed(2)} L = ${(r.tL / CAP * 100).toFixed(1)}% · bar 7 is ${tbLo.toFixed(2)}–${tbHi.toFixed(2)} L`]
+      : [`Full target: ${P(S.target)} × 36 L`, L2(r.tL), `Inside the 8th bar (${tbLo.toFixed(2)}–36 L)`],
+    ['Top-up needed', L2(r.need), `${r.tL.toFixed(2)} − ${m.est.toFixed(2)} L` + (r.need > 0 && r.need < 0.5 ? ' · under 0.5 L, treated as at target' : '')],
+    ['Exact cost', RM(r.exact), `${r.need.toFixed(2)} L × RM${S.price.toFixed(2)}`],
+    ['Pay (next whole RM)', 'RM' + r.rm, r.rm ? `Adds ${L2(r.add)} → ${L2(r.after)} (${(r.after / CAP * 100).toFixed(1)}%), ${(r.after - r.tL).toFixed(2)} L above target` : 'Already at target', 'tot']
+  ].map(([a, v, e, c]) => `<div class="cl ${c || ''}"><span>${a}</span><b>${v}</b><em>${e}</em></div>`).join('');
+
+  // price
+  document.querySelectorAll('#fuels button').forEach(el => el.setAttribute('aria-pressed', Math.abs(+el.dataset.p - S.price) < 0.001));
+  $('pchip').textContent = (fuel ? fuel.n : 'Custom') + ' · RM' + S.price.toFixed(2);
+
+  // quick refill cards
+  $('q-tol').textContent = `Tank after · +${up.toFixed(1)} / −${dn.toFixed(1)} L`;
+  const amts = [20, 30, 40, 50, S.custom];
+  let best = -1, gap = 1e9;
+  if (r.rm) amts.forEach((a, i) => { const g = Math.abs(a - r.rm); if (g < gap - 0.001) { gap = g; best = i; } });
+  $('qg').innerHTML = amts.map((a, i) => {
+    const x = buy(a, m), bars = barsFor(x.after, m), over = x.after - r.tL;
+    const tag = i === best ? '<span class="tag t-best">Closest</span>'
+      : x.capped ? '<span class="tag t-over">Fills tank</span>'
+      : over > 0.5 ? '<span class="tag t-over">Over target</span>'
+      : bars <= 2 ? '<span class="tag t-low">Low</span>' : '';
+    const info = `<span class="v">+<b>${L(x.add)}</b> → <b>${P(x.after / CAP)}</b> · <span style="white-space:nowrap">${plural(bars)}</span></span><span class="v">${x.capped ? `Tank full at ${RM(m.space * S.price)}` : Math.round(km(x.after, m)) + ' km to reserve'}</span><div class="mini">${meter(m, x.after, true)}</div>`;
+    return i === 4
+      ? `<div class="q wide${i === best ? ' best' : ''}"><label class="field" for="custom"><span>RM</span><input id="custom" type="number" inputmode="decimal" min="1" max="500" step="1" value="${S.custom}" aria-label="Custom amount in RM"></label><div style="display:grid;gap:4px"><span class="v">Your amount ${tag}</span>${info}</div></div>`
+      : `<div class="q${i === best ? ' best' : ''}"><span class="k">RM${a}${tag}</span>${info}</div>`;
+  }).join('');
+  const ci = $('custom');
+  ci.addEventListener('input', () => { const v = Number(ci.value); if (v >= 1 && v <= 500) { S.custom = v; save(); render(true); } });
+  if (keepFocus) { const pos = String(S.custom).length; ci.focus(); try { ci.setSelectionRange(pos, pos); } catch (e) {} }
+
+  // fill-to-level list: 50 / 75 / 90 / 100 plus both targets
+  const levels = [{l: 0.5 * CAP}, {l: 0.75 * CAP}, {l: m.tDaily, k: 'daily'}, {l: 0.9 * CAP}, {l: m.tFull, k: 'full'}, {l: CAP}]
+    .filter((x, i, a) => x.k || !a.some(y => y.k && Math.abs(y.l - x.l) < 0.05))
+    .sort((a, b) => a.l - b.l);
+  $('lv-sum').textContent = 'Full tank ' + RM(m.space * S.price);
+  $('lv').innerHTML = levels.map(x => {
+    const goal = x.l, add = Math.max(0, goal - m.est), aft = Math.max(goal, m.est), hit = x.k === S.tab;
+    const note = x.k ? `${TGT[x.k].name} target${hit ? ' (selected)' : ''} · ` : '';
+    return `<div class="lr${hit ? ' hl' : ''}"><span class="k">${P(goal / CAP)}</span><span>${add ? `+${L(add)}` : 'Already above'}</span><span class="r">${add ? RM(add * S.price) : '–'}</span><span class="s">${note}tank after ±${L(aft)} · ${plural(barsFor(aft, m))}</span></div>`;
+  }).join('');
+
+  // bar map
+  $('map').innerHTML = Array.from({length: BARS}, (_, k) => BARS - k).map(n => {
+    const [lo, hi] = m.band(n);
+    return `<tr class="${n === S.bars ? 'hl' : ''}"><td>${n}${n === 1 ? ' · reserve' : ''}</td><td>${lo.toFixed(1)}–${hi.toFixed(1)}</td><td>${P(lo / CAP)}–${P(hi / CAP)}</td></tr>`;
+  }).join('');
+}
+
+// ---- events ----
+const setBars = n => { const v = clamp(n, 1, 8); if (v === S.bars) return; S.bars = v; save(); render(); try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} };
+$('dial').addEventListener('click', e => { const el = e.target.closest('.sg'); if (el) setBars(+el.dataset.n); });
+$('dn').addEventListener('click', () => setBars(S.bars - 1));
+$('up').addEventListener('click', () => setBars(S.bars + 1));
+$('fuels').addEventListener('click', e => { const el = e.target.closest('button'); if (!el) return; S.price = +el.dataset.p; $('price').value = S.price.toFixed(2); save(); render(); });
+$('price').addEventListener('input', () => { const v = Number($('price').value); if (v >= 0.5 && v <= 10) { S.price = v; save(); render(); } });
+const setTab = k => { if (k !== S.tab) { S.tab = k; save(); render(); } $('tab-' + k).focus(); };
+document.querySelector('.tabs').addEventListener('click', e => { const el = e.target.closest('.tab'); if (el) setTab(el.dataset.k); });
+document.querySelector('.tabs').addEventListener('keydown', e => {
+  const k = e.key === 'Home' ? 'full' : e.key === 'End' ? 'daily' : ['ArrowLeft', 'ArrowRight'].includes(e.key) ? (S.tab === 'full' ? 'daily' : 'full') : null;
+  if (k) { e.preventDefault(); setTab(k); }
+});
+$('target').addEventListener('change', () => { const v = Number($('target').value); if (TARGETS.includes(v)) { S.target = v; save(); render(); } });
+$('res').addEventListener('input', () => { const v = Number($('res').value); if (v >= 3 && v <= 8) { S.reserve = v; save(); render(); } });
+$('cons').addEventListener('input', () => { const v = Number($('cons').value); if (v >= 3 && v <= 12) { S.cons = v; save(); render(); } });
+$('mode').addEventListener('change', () => { S.mode = $('mode').value === 'low' ? 'low' : 'mid'; save(); render(); });
+render();
+})();
     </script>
 </body>
 </html>
