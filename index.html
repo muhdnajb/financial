@@ -2103,13 +2103,12 @@
             .cc-timeline-inner { --cc-tl-label: 6.5rem; min-width: 30rem; }
         }
         /* ---------- Fuel Assistant: Bezza refill planner ----------
-           Embedded from bezza-refill.html. The rules from `#tab15 .bz{margin:0}` on are the page's own, scoped to its
-           wrapper (.bz stands in for its <body> and :root). The ones above them undo what the app would otherwise pass in:
-           Tailwind's reset (borders, button padding and appearance), the number-input rule that hides the arrows, and
-           the body's font features, font smoothing and selection colour. With them the page renders as it does alone. */
+           Embedded from bezza-refill.html, restyled to the app's light theme and widened into a two-column desktop layout.
+           Its rules are scoped to the wrapper .bz, which stands in for the page's <body> and :root. The first few undo what
+           the app would otherwise pass in: Tailwind's reset (borders, button padding and appearance), the number-input rule
+           that hides the arrows, and the body's font features and font smoothing. */
         #tab15 .bz{font-feature-settings:normal;-moz-osx-font-smoothing:auto}
         #tab15 .bz,#tab15 .bz *,#tab15 .bz *::before,#tab15 .bz *::after{border-style:none;border-color:currentColor}
-        #tab15 .bz ::selection{background-color:Highlight;color:HighlightText}
         #tab15 button{padding:1px 6px;appearance:auto}
         #tab15 input{padding:1px 2px}
         #tab15 input[type=number]{-moz-appearance:auto;appearance:auto}
@@ -2118,38 +2117,75 @@
         /* The page loads Space Grotesk at 500-700 only, so its two weight-400 captions are drawn with the 500 face.
            The app also loads 400, so pin them to 500 here to look the same as the page on its own. */
         #tab15 #bz-app summary span,#tab15 #bz-app .step output span{font-weight:500}
-        /* The page fills its own window; inside the app it sits as one rounded panel. On phones it runs edge to edge
-           over the app's 1rem side padding, so its column is as wide as when the page is opened on its own. */
-        #tab15 .bz{border-radius:24px}
-        @media (max-width: 640px) {
-            #tab15 #bz-app{margin-inline:-1rem;border-radius:0}
-        }
-        #tab15 .bz{color-scheme:dark;--bg:#0a0b0d;--card:#141619;--card2:#1c1f24;--line:#262a30;--ink:#f2f4f7;--mut:#8e949e;--off:#25282e;--or:#ff6a2b;--orl:rgba(255,106,43,.14);--red:#ff453a;--redl:rgba(255,69,58,.13);--amb:#ffb340;--ok:#3ddbbd}
+        /* Colours: the page's tokens point at the app's theme (--line and --ink come straight from it) */
+        #tab15 .bz{--bg:var(--surface-2);--card:var(--surface);--card2:var(--surface-2);--mut:var(--muted);--off:var(--track)}
+        /* Fuel-level grading, in the same bands as the status labels: 1 bar reserve (red), 2 low (orange),
+           3-5 moderate (amber), 6-8 high (emerald). Each level has a fill shade for the gauge and meters and a deeper
+           ink shade for text (4.5:1 or better on white). Dark mode uses brighter shades of the same hues. */
+        #tab15 .bz{--lv-crit:#e03131;--lv-crit-ink:#c92a2a;--lv-low:#f76707;--lv-low-ink:#c2410c;--lv-mid:#f5a300;--lv-mid-ink:#a16207;--lv-high:#059669;--lv-high-ink:#047857}
+        html.dark #tab15 .bz{--lv-crit:#ff6b6b;--lv-crit-ink:#ff8787;--lv-low:#ff922b;--lv-low-ink:#ffa94d;--lv-mid:#fcc419;--lv-mid-ink:#ffd43b;--lv-high:#34d399;--lv-high-ink:#6ee7b7}
+        /* The script sets the current level (data-level) and the level after the recommended refill (data-after) on
+           the wrapper, and each quick-refill card's own after-refill level on the card */
+        #tab15 #bz-app[data-level="crit"]{--lv:var(--lv-crit);--lv-ink:var(--lv-crit-ink)}
+        #tab15 #bz-app[data-level="low"]{--lv:var(--lv-low);--lv-ink:var(--lv-low-ink)}
+        #tab15 #bz-app[data-level="mid"]{--lv:var(--lv-mid);--lv-ink:var(--lv-mid-ink)}
+        #tab15 #bz-app[data-level="high"]{--lv:var(--lv-high);--lv-ink:var(--lv-high-ink)}
+        #tab15 #bz-app[data-after="crit"]{--lv-after:var(--lv-crit);--lv-after-ink:var(--lv-crit-ink)}
+        #tab15 #bz-app[data-after="low"]{--lv-after:var(--lv-low);--lv-after-ink:var(--lv-low-ink)}
+        #tab15 #bz-app[data-after="mid"]{--lv-after:var(--lv-mid);--lv-after-ink:var(--lv-mid-ink)}
+        #tab15 #bz-app[data-after="high"]{--lv-after:var(--lv-high);--lv-after-ink:var(--lv-high-ink)}
+        #tab15 .bz .q[data-level="crit"]{--q-lv:var(--lv-crit);--q-lv-ink:var(--lv-crit-ink)}
+        #tab15 .bz .q[data-level="low"]{--q-lv:var(--lv-low);--q-lv-ink:var(--lv-low-ink)}
+        #tab15 .bz .q[data-level="mid"]{--q-lv:var(--lv-mid);--q-lv-ink:var(--lv-mid-ink)}
+        #tab15 .bz .q[data-level="high"]{--q-lv:var(--lv-high);--q-lv-ink:var(--lv-high-ink)}
+        /* Spacing: card padding and the gap between blocks grow with the screen */
+        #tab15 .bz{--bz-pad:clamp(18px,1.7vw,24px);--bz-gap:clamp(12px,1.6vw,24px)}
         #tab15 .bz,#tab15 .bz *{box-sizing:border-box;min-width:0}
         #tab15 .bz{margin:0}
-        #tab15 .bz{background:var(--bg) radial-gradient(130% 50% at 50% -8%,#1a2030 0,rgba(10,11,13,0) 62%) no-repeat;color:var(--ink);font:16px/1.45 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-        #tab15 .bz .page{max-width:520px;margin:0 auto;display:grid;gap:12px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(32px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+        #tab15 .bz{background:transparent;color:var(--ink);font:16px/1.45 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+        /* Layout. Phones and tablets: one column, up to 640px wide and centred, in the page's original block order.
+           Desktop (900px and up): the app's full content width, gauge and settings on the left, recommendation and
+           refill options on the right. The app already supplies the page margins. */
+        #tab15 .bz .page{max-width:640px;margin:0 auto;display:grid;gap:var(--bz-gap);padding:0 0 max(8px,env(safe-area-inset-bottom,0px))}
+        #tab15 .bz .col{display:contents}
+        #tab15 .bz #gauge-card{order:1}
+        #tab15 .bz #rec{order:2}
+        #tab15 .bz #calc-d{order:3}
+        #tab15 .bz #price-card{order:4}
+        #tab15 .bz #quick{order:5}
+        #tab15 .bz #levels{order:6}
+        #tab15 .bz #assume{order:7}
+        #tab15 .bz #mapd{order:8}
+        #tab15 .bz #how{order:9}
+        #tab15 .bz .page > footer{order:10}
+        @media (min-width: 900px) {
+            #tab15 .bz .page{max-width:none;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;column-gap:clamp(16px,2vw,28px)}
+            #tab15 .bz .bar,#tab15 .bz .page > footer{grid-column:1/-1}
+            #tab15 .bz .col{display:grid;gap:var(--bz-gap);align-content:start}
+        }
+        @media (min-width: 1340px) {
+            #tab15 #bz-app .qg{grid-template-columns:repeat(4,minmax(0,1fr))}
+        }
         #tab15 .bz .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px 6px}
         #tab15 .bz h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.1}
         #tab15 .bz .bar p{margin:2px 0 0;font-size:13px;color:var(--mut)}
         #tab15 .bz .chip{font-size:13px;font-weight:500;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:7px 12px;white-space:nowrap}
-        #tab15 .bz .num,#tab15 .bz h1,#tab15 .bz .lit,#tab15 .bz .rm,#tab15 .bz .tab b,#tab15 .bz .tab .amt,#tab15 .bz .q .k,#tab15 .bz .duo b,#tab15 .bz .cl b,#tab15 .bz .lr .k,#tab15 .bz .lr .r,#tab15 .bz .step output,#tab15 .bz .seg button b,#tab15 .bz .chip,#tab15 .bz summary,#tab15 .bz .gives b,#tab15 .bz .tol{font-family:'Space Grotesk',system-ui,sans-serif}
-        #tab15 .bz .tol{display:inline-flex;flex-direction:column;justify-content:center;gap:1px;font-size:11px;font-weight:600;line-height:1;color:var(--mut);margin-left:4px;vertical-align:middle;letter-spacing:0;text-align:left;font-variant-numeric:tabular-nums}
-        #tab15 .bz .tol i{font-style:normal;white-space:nowrap}
+        #tab15 .bz .num,#tab15 .bz h1,#tab15 .bz .lit,#tab15 .bz .rm,#tab15 .bz .tab b,#tab15 .bz .tab .amt,#tab15 .bz .q .k,#tab15 .bz .duo b,#tab15 .bz .cl b,#tab15 .bz .lr .k,#tab15 .bz .lr .r,#tab15 .bz .step output,#tab15 .bz .seg button b,#tab15 .bz .chip,#tab15 .bz summary,#tab15 .bz .gives b{font-family:'Space Grotesk',system-ui,sans-serif}
         #tab15 .bz .pm{font-weight:500;color:var(--mut);margin-right:.04em}
         #tab15 .bz .lit .pm{font-size:.6em;vertical-align:.12em}
-        #tab15 .bz .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px}
+        #tab15 .bz .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--bz-pad)}
         #tab15 .bz .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
         #tab15 .bz .lbl{font-size:13px;color:var(--mut);margin:0;font-weight:500}
-        #tab15 .bz .status{font-size:13px;font-weight:600;color:var(--tone);background:color-mix(in srgb,var(--tone) 14%,transparent);border-radius:99px;padding:6px 11px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:color .3s,background .3s}
+        #tab15 .bz .status{font-size:13px;font-weight:600;color:var(--lv-ink);background:color-mix(in srgb,var(--lv) 10%,transparent);border-radius:99px;padding:6px 11px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:color .3s,background .3s}
         #tab15 .bz .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-        #tab15 .bz .dial{position:relative;aspect-ratio:320/178;margin:10px 0 0}
+        #tab15 .bz .dial{position:relative;aspect-ratio:320/178;margin:10px auto 0;max-width:460px}
         #tab15 .bz .dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
         #tab15 .bz .sg{fill:var(--off);cursor:pointer;transition:fill .35s ease,stroke .35s ease;stroke:transparent;stroke-width:2}
-        #tab15 .bz .sg.r{fill:var(--redl)}
-        #tab15 .bz .sg.on{fill:var(--ink)}
-        #tab15 .bz .sg.on.r{fill:var(--red)}
-        #tab15 .bz .sg.gh{fill:var(--orl);stroke:var(--or);stroke-dasharray:5 4}
+        #tab15 .bz .sg.r{fill:color-mix(in srgb,var(--lv-crit) 14%,transparent)}
+        #tab15 .bz .sg.on{fill:var(--lv);stroke:color-mix(in srgb,var(--lv),#000 20%);stroke-width:1.5}
+        html.dark #tab15 .bz .sg.on{stroke:transparent}
+        #tab15 .bz .sg.on.r{fill:var(--lv)}
+        #tab15 .bz .sg.gh{fill:color-mix(in srgb,var(--lv-after) 16%,transparent);stroke:var(--lv-after-ink);stroke-dasharray:5 4}
         #tab15 .bz .sg.pulse{animation:pulse 1.4s ease-in-out infinite}
         @keyframes pulse{50%{opacity:.35}}
         #tab15 .bz .read{position:absolute;left:0;right:0;bottom:0;text-align:center;pointer-events:none}
@@ -2158,7 +2194,24 @@
         #tab15 .bz .sub{font-size:13px;color:var(--mut);margin-top:6px}
         #tab15 .bz .sub b{color:var(--ink);font-weight:600}
         #tab15 .bz .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:6px 4% 0}
-        #tab15 .bz .ends span:first-child{color:var(--red)}
+        #tab15 .bz .ends span:first-child{color:var(--lv-crit-ink)}
+        /* Readings from the car versus figures worked out here */
+        #tab15 #bz-app .src{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:99px;background:var(--surface-3);color:var(--mut);font:600 10px/1.5 'DM Sans',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px;white-space:nowrap}
+        #tab15 #bz-app .src.act{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+        #tab15 .bz .dash{display:grid;gap:8px;margin-top:14px}
+        #tab15 .bz .dash .field input{margin-left:auto;width:5em;text-align:right}
+        #tab15 .bz .dash-note{margin:0;font-size:13px;color:var(--mut)}
+        #tab15 .bz .dash-note b{color:var(--ink);font-weight:600;white-space:nowrap}
+        #tab15 .bz .lvls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:12px;font-size:12px;color:var(--mut)}
+        #tab15 .bz .lvls span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:color .3s}
+        #tab15 .bz .lvls span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+        #tab15 .bz .lvls b{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-variant-numeric:tabular-nums}
+        #tab15 .bz .lvls [data-l="crit"]{--c:var(--lv-crit)}
+        #tab15 .bz .lvls [data-l="low"]{--c:var(--lv-low)}
+        #tab15 .bz .lvls [data-l="mid"]{--c:var(--lv-mid)}
+        #tab15 .bz .lvls [data-l="high"]{--c:var(--lv-high)}
+        #tab15 #bz-app[data-level="crit"] .lvls [data-l="crit"],#tab15 #bz-app[data-level="low"] .lvls [data-l="low"],
+        #tab15 #bz-app[data-level="mid"] .lvls [data-l="mid"],#tab15 #bz-app[data-level="high"] .lvls [data-l="high"]{color:var(--ink);font-weight:600}
         #tab15 .bz .warn{display:none;align-items:center;gap:10px;margin-top:14px;padding:11px 14px;border-radius:14px;font-size:13px;font-weight:600;color:var(--wc);background:color-mix(in srgb,var(--wc) 12%,transparent);border:1px solid color-mix(in srgb,var(--wc) 35%,transparent)}
         #tab15 .bz .warn.show{display:flex;animation:rise .35s ease}
         #tab15 .bz .warn i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;animation:pulse 1.4s ease-in-out infinite}
@@ -2168,15 +2221,15 @@
         #tab15 .bz .step button:disabled{opacity:.35}
         #tab15 .bz .step output{text-align:center;font-size:16px;font-weight:600}
         #tab15 .bz .step output span{display:block;font-size:13px;font-weight:400;color:var(--mut)}
-        #tab15 .bz button:focus-visible,#tab15 .bz input:focus-visible,#tab15 .bz select:focus-visible,#tab15 .bz summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-        #tab15 .bz .rec{background:linear-gradient(160deg,#1d2027,#121418);position:relative;overflow:hidden}
-        #tab15 .bz .rec::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--tone) 28%,transparent),transparent 70%);transition:background .4s;pointer-events:none}
+        #tab15 .bz button:focus-visible,#tab15 .bz input:focus-visible,#tab15 .bz select:focus-visible,#tab15 .bz summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+        #tab15 .bz .rec{background:linear-gradient(160deg,var(--surface),var(--surface-2));position:relative;overflow:hidden}
+        #tab15 .bz .rec::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--lv) 24%,transparent),transparent 70%);transition:background .4s;pointer-events:none}
         #tab15 .bz .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px;position:relative;z-index:1}
-        #tab15 .bz .tab{min-height:84px;text-align:left;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut);padding:10px 12px;font:500 13px/1.3 'DM Sans',sans-serif;cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s,transform .12s}
+        #tab15 .bz .tab{min-height:84px;text-align:left;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--mut);padding:10px 12px;font:500 13px/1.3 'DM Sans',sans-serif;cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s,transform .12s}
         #tab15 .bz .tab b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
         #tab15 .bz .tab .amt{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .25s}
-        #tab15 .bz .tab[aria-selected=true]{border-color:var(--or);background:var(--orl);color:var(--ink);box-shadow:0 0 0 3px var(--orl)}
-        #tab15 .bz .tab[aria-selected=true] .amt{color:var(--or)}
+        #tab15 .bz .tab[aria-selected=true]{border-color:var(--lv);background:color-mix(in srgb,var(--lv) 9%,var(--surface));color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--lv) 16%,transparent)}
+        #tab15 .bz .tab[aria-selected=true] .amt{color:var(--lv-ink)}
         #tab15 .bz .tab:active{transform:scale(.98)}
         #tab15 .bz .swap{animation:rise .3s ease}
         #tab15 .bz .rm{font-size:clamp(56px,17vw,76px);font-weight:700;letter-spacing:-.05em;line-height:1;margin:12px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -2186,58 +2239,58 @@
         #tab15 .bz .exact b{color:var(--ink);font-weight:600;white-space:nowrap}
         #tab15 .bz .meter{position:relative;height:8px;border-radius:99px;background:var(--off);overflow:hidden;margin:16px 0 0}
         #tab15 .bz .meter i{position:absolute;top:0;bottom:0;border-radius:99px;transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
-        #tab15 .bz .mn{left:0;background:var(--ink)}
-        #tab15 .bz .ma{background:var(--or)}
+        #tab15 .bz .mn{left:0;background:var(--lv)}
+        #tab15 .bz .ma{background:var(--lv-after)}
         #tab15 .bz .mr,#tab15 .bz .mt{width:2px!important;border-radius:0!important}
-        #tab15 .bz .mr{background:var(--red)}
-        #tab15 .bz .mt{background:var(--ok);top:-2px!important;bottom:-2px!important}
+        #tab15 .bz .mr{background:var(--lv-crit)}
+        #tab15 .bz .mt{background:var(--ink);top:-2px!important;bottom:-2px!important}
         #tab15 .bz .why{margin:12px 0 0;font-size:13px;color:var(--mut)}
-        #tab15 .bz .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-        #tab15 .bz .duo div{background:rgba(255,255,255,.04);border-radius:14px;padding:10px 12px}
+        #tab15 .bz .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:10px;margin-top:16px}
+        #tab15 .bz .duo div{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:14px;padding:10px 12px}
         #tab15 .bz .duo b{display:block;font-size:16px;font-weight:600;white-space:nowrap;margin-top:2px}
-        #tab15 .bz .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:16px;padding:4px;margin-top:12px}
-        #tab15 .bz .seg button{min-height:52px;border:0;border-radius:12px;background:none;color:var(--mut);font:500 13px/1.2 'DM Sans',sans-serif;cursor:pointer;transition:background .25s,color .25s}
+        #tab15 .bz .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface-3);border-radius:14px;padding:4px;margin-top:12px}
+        #tab15 .bz .seg button{min-height:52px;border:0;border-radius:10px;background:none;color:var(--mut);font:500 13px/1.2 'DM Sans',sans-serif;cursor:pointer;transition:background .25s,color .25s}
         #tab15 .bz .seg button b{display:block;font-size:16px;font-weight:600;margin-top:2px}
-        #tab15 .bz .seg button[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+        #tab15 .bz .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--line)}
         #tab15 .bz .field{display:flex;align-items:center;gap:6px;height:48px;padding:0 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);transition:border-color .2s}
-        #tab15 .bz .field:focus-within{border-color:var(--or)}
+        #tab15 .bz .field:focus-within{border-color:var(--accent)}
         #tab15 .bz .field span{font-size:13px;color:var(--mut);white-space:nowrap}
         #tab15 .bz .field input{border:0;outline:0;background:none;color:var(--ink);font:600 16px 'DM Sans',sans-serif;width:4.5em;font-variant-numeric:tabular-nums}
         #tab15 .bz .qg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-        #tab15 .bz .q{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px;align-content:start;transition:border-color .3s,box-shadow .3s}
-        #tab15 .bz .q.best{border-color:var(--or);box-shadow:0 0 0 3px var(--orl)}
+        #tab15 .bz .q{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:4px;align-content:start;transition:border-color .3s,box-shadow .3s}
+        #tab15 .bz .q.best{border-color:var(--lv);box-shadow:0 0 0 3px color-mix(in srgb,var(--lv) 16%,transparent)}
         #tab15 .bz .q.wide{grid-column:1/-1;grid-template-columns:minmax(0,9em) minmax(0,1fr);align-items:center;column-gap:14px}
         #tab15 .bz .q .k{font-size:22px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
         #tab15 .bz .q .v{font-size:13px;color:var(--mut)}
         #tab15 .bz .q .v b{color:var(--ink);font-weight:600;white-space:nowrap}
         #tab15 .bz .q .mini{height:4px;border-radius:99px;background:var(--off);position:relative;overflow:hidden;margin-top:6px}
         #tab15 .bz .q .mini i{position:absolute;top:0;bottom:0;transition:left .45s,width .45s}
-        #tab15 .bz .q .mini .n{left:0;background:var(--ink)}
-        #tab15 .bz .q .mini .a{background:var(--or)}
+        #tab15 .bz .q .mini .n{left:0;background:var(--lv)}
+        #tab15 .bz .q .mini .a{background:var(--q-lv)}
         #tab15 .bz .tag{font-size:11px;font-weight:600;border-radius:99px;padding:3px 7px;vertical-align:3px;margin-left:6px;white-space:nowrap}
-        #tab15 .bz .t-best{background:var(--orl);color:var(--or)}
-        #tab15 .bz .t-low{background:var(--redl);color:var(--red)}
-        #tab15 .bz .t-over{background:rgba(255,179,64,.14);color:var(--amb)}
+        #tab15 .bz .t-best{background:color-mix(in srgb,var(--lv) 10%,transparent);color:var(--lv-ink)}
+        #tab15 .bz .t-low{background:color-mix(in srgb,var(--q-lv) 10%,transparent);color:var(--q-lv-ink)}
+        #tab15 .bz .t-over{background:var(--surface-3);color:var(--ink-2)}
         #tab15 .bz details.card{padding:0}
-        #tab15 .bz summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 18px;font-size:16px;font-weight:600}
+        #tab15 .bz summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 var(--bz-pad);font-size:16px;font-weight:600}
         #tab15 .bz summary::-webkit-details-marker{display:none}
         #tab15 .bz summary span{font-size:13px;font-weight:400;color:var(--mut);margin-left:auto}
         #tab15 .bz summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translateY(-2px);transition:transform .25s;flex:none}
         #tab15 .bz details[open] summary::after{transform:rotate(225deg)}
-        #tab15 .bz .db{padding:0 18px 18px;animation:rise .3s ease}
+        #tab15 .bz .db{padding:0 var(--bz-pad) var(--bz-pad);animation:rise .3s ease}
         @keyframes rise{from{opacity:0;transform:translateY(-4px)}}
         #tab15 .bz .lr{display:grid;grid-template-columns:4.4em minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
         #tab15 .bz .lr:first-child{border-top:0;padding-top:2px}
         #tab15 .bz .lr .k{font-weight:600;white-space:nowrap}
         #tab15 .bz .lr .r{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
         #tab15 .bz .lr .s{grid-column:2/4;font-size:13px;color:var(--mut)}
-        #tab15 .bz .lr.hl .k,#tab15 .bz .lr.hl .r{color:var(--or)}
+        #tab15 .bz .lr.hl .k,#tab15 .bz .lr.hl .r{color:var(--lv-ink)}
         #tab15 .bz .calc{display:grid;gap:0}
         #tab15 .bz .cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
         #tab15 .bz .cl:first-child{border-top:0;padding-top:2px}
         #tab15 .bz .cl b{color:var(--ink);font-weight:600;font-size:16px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
         #tab15 .bz .cl em{grid-column:1/-1;font-style:normal}
-        #tab15 .bz .cl.tot b{color:var(--or)}
+        #tab15 .bz .cl.tot b{color:var(--lv-ink)}
         #tab15 .bz .set{display:grid;gap:10px}
         #tab15 .bz .set label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;flex-wrap:wrap}
         #tab15 .bz select{height:48px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:500 16px 'DM Sans',sans-serif;padding:0 10px;max-width:100%}
@@ -2246,11 +2299,16 @@
         #tab15 .bz th,#tab15 .bz td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
         #tab15 .bz th{font-weight:500;color:var(--mut)}
         #tab15 .bz th:first-child,#tab15 .bz td:first-child{text-align:left}
-        #tab15 .bz tr.hl td{color:var(--or);font-weight:600}
+        #tab15 .bz tr.hl td{color:var(--lv-ink);font-weight:600}
         #tab15 .bz .notes{font-size:13px;color:var(--mut);margin:0}
         #tab15 .bz .notes p{margin:0 0 10px}
         #tab15 .bz .notes b{color:var(--ink);font-weight:600}
         #tab15 .bz footer{font-size:13px;color:var(--mut);text-align:center;padding:6px 8px 0}
+        @media (hover: hover) {
+            #tab15 .bz .tab:not([aria-selected=true]):hover,#tab15 .bz .q:not(.best):hover{border-color:var(--line-strong)}
+            #tab15 .bz .seg button:not([aria-pressed=true]):hover{color:var(--ink)}
+            #tab15 .bz .step button:not(:disabled):hover{background:var(--surface-3)}
+        }
         @media(prefers-reduced-motion:reduce){#tab15 .bz,#tab15 .bz *,#tab15 .bz *::before,#tab15 .bz *::after{animation:none!important;transition:none!important}}
         @media (max-width: 1100px) {
             .epp-chart-grid { grid-template-columns: minmax(0, 1fr); }
@@ -4334,86 +4392,99 @@
                     <span class="chip" id="pchip">RON95</span>
                   </header>
 
-                  <section class="card" id="gauge-card" aria-label="Fuel gauge">
-                    <div class="row"><span class="status" id="status"></span><span class="lbl" id="tol-lbl"></span></div>
-                    <div class="dial">
-                      <svg viewBox="0 0 320 178" id="dial" aria-hidden="true"></svg>
-                      <div class="read"><div class="lit"><span class="pm" aria-label="about">±</span><span id="lit">0</span><small>L</small></div><div class="sub" id="pct"></div></div>
-                    </div>
-                    <div class="ends"><span>E</span><span>F</span></div>
-                    <div class="warn" id="warn" role="alert"><i></i><span id="warn-t"></span></div>
-                    <div class="step">
-                      <button id="dn" aria-label="One bar fewer">−</button>
-                      <output id="bars" aria-live="polite"></output>
-                      <button id="up" aria-label="One bar more">+</button>
-                    </div>
-                  </section>
-
-                  <section class="card rec" id="rec">
-                    <div class="tabs" role="tablist" aria-label="Refill target">
-                      <button class="tab" role="tab" id="tab-full" data-k="full" aria-selected="true" aria-controls="rec-body"></button>
-                      <button class="tab" role="tab" id="tab-daily" data-k="daily" aria-selected="false" aria-controls="rec-body"></button>
-                    </div>
-                    <div id="rec-body" role="tabpanel" aria-live="polite">
-                    <div class="row"><p class="lbl">Recommended refill</p><span class="lbl" id="rec-tag"></span></div>
-                    <div class="rm" id="rm">RM0</div>
-                    <p class="gives" id="gives"></p>
-                    <p class="exact" id="exact"></p>
-                    <div class="meter" id="meter"></div>
-                    <p class="why" id="why"></p>
-                    <div class="duo" id="duo"></div>
-                    </div>
-                  </section>
-
-                  <details class="card" id="calc-d">
-                    <summary>Calculation <span id="calc-sum"></span></summary>
-                    <div class="db calc" id="calc"></div>
-                  </details>
-
-                  <section class="card" id="price-card">
-                    <div class="row">
-                      <p class="lbl">Price per litre</p>
-                      <label class="field" for="price"><span>RM</span><input id="price" type="number" inputmode="decimal" step="0.01" min="0.5" max="10" aria-label="Price per litre in RM"></label>
-                    </div>
-                    <div class="seg" id="fuels"></div>
-                  </section>
-
-                  <section class="card" id="quick">
-                    <div class="row"><p class="lbl">Quick refill</p><span class="lbl" id="q-tol">Tank after</span></div>
-                    <div class="qg" id="qg"></div>
-                  </section>
-
-                  <details class="card" id="levels">
-                    <summary>Fill to a level <span id="lv-sum"></span></summary>
-                    <div class="db" id="lv"></div>
-                  </details>
-
-                  <details class="card" id="assume">
-                    <summary>Assumptions <span>Target, reserve, fuel use</span></summary>
-                    <div class="db">
-                      <div class="set">
-                        <label>Full-tank target<select id="target"><option value="0.9">90% · 32.4 L</option><option value="0.93">93% · 33.5 L</option><option value="0.95">95% · 34.2 L</option></select></label>
-                        <label>Reserve (last bar)<span class="field"><input id="res" type="number" step="0.5" min="3" max="8" inputmode="decimal"><span>L</span></span></label>
-                        <label>Fuel use<span class="field"><input id="cons" type="number" step="0.1" min="3" max="12" inputmode="decimal"><span>L/100 km</span></span></label>
-                        <label>Read a bar as<select id="mode"><option value="mid">Middle of bar</option><option value="low">Bottom (cautious)</option></select></label>
+                  <!-- Desktop: two columns. Phones and tablets: the columns dissolve and each block keeps its original place. -->
+                  <div class="col col-a">
+                    <section class="card" id="gauge-card" aria-label="Fuel gauge">
+                      <div class="row"><span class="status" id="status"></span><span class="lbl" id="tol-lbl"></span></div>
+                      <div class="dial">
+                        <svg viewBox="0 0 320 178" id="dial" aria-hidden="true"></svg>
+                        <div class="read"><div class="lit"><span class="pm" aria-label="about">±</span><span id="lit">0</span><small>L</small></div><div class="sub" id="pct"></div></div>
                       </div>
-                    </div>
-                  </details>
+                      <div class="ends"><span>E</span><span>F</span></div>
+                      <div class="lvls" aria-label="Fuel level colours"><span data-l="crit">Reserve <b>1</b></span><span data-l="low">Low <b>2</b></span><span data-l="mid">Moderate <b>3–5</b></span><span data-l="high">High <b>6–8</b></span></div>
+                      <div class="warn" id="warn" role="alert"><i></i><span id="warn-t"></span></div>
+                      <div class="step">
+                        <button id="dn" aria-label="One bar fewer">−</button>
+                        <output id="bars" aria-live="polite"></output>
+                        <button id="up" aria-label="One bar more">+</button>
+                      </div>
+                      <div class="dash">
+                        <label class="field" for="dash"><span>Dashboard range <span class="src act">reading</span></span><input id="dash" type="number" inputmode="numeric" min="1" max="1500" step="1" placeholder="–" aria-label="Range shown on the dashboard, in km"><span>km</span></label>
+                        <p class="dash-note" id="dash-note"></p>
+                      </div>
+                    </section>
 
-                  <details class="card" id="mapd">
-                    <summary>Bar-to-litre map <span>8 bars</span></summary>
-                    <div class="db scroll"><table><thead><tr><th>Bars</th><th>Litres (est.)</th><th>Tank</th></tr></thead><tbody id="map"></tbody></table></div>
-                  </details>
+                    <section class="card" id="price-card">
+                      <div class="row">
+                        <p class="lbl">Price per litre</p>
+                        <label class="field" for="price"><span>RM</span><input id="price" type="number" inputmode="decimal" step="0.01" min="0.5" max="10" aria-label="Price per litre in RM"></label>
+                      </div>
+                      <div class="seg" id="fuels"></div>
+                    </section>
 
-                  <details class="card" id="how">
-                    <summary>How it’s calculated</summary>
-                    <div class="db notes">
-                      <p><b>Bars to litres.</b> The last bar is a separate reserve (5 L by default). The other 31 L are split evenly over bars 2–8, about 4.43 L each, so 8 bars covers roughly 31.6–36 L. A reading uses the middle of its bar, or the bottom in cautious mode.</p>
-                      <p><b>Targets.</b> Full tank aims for 8 bars at 95% (34.2 L), leaving a little headroom below the brim. Daily aims for the middle of bar 7: reserve + 5.5 × bar size, about 29.4 L (82%) with the default 5 L reserve, so the gauge settles on 7 bars and you keep a practical buffer above reserve.</p>
-                      <p><b>RM amount.</b> (Target litres − estimated litres) × price per litre, rounded up to the next whole ringgit. Rounding adds less than RM1, under 0.5 L at BUDI95 prices. If you are within 0.5 L of the target, the page treats you as already there, because that is smaller than the gauge can show.</p>
-                      <p><b>Prices.</b> MOF prices for 26 Nov – 2 Dec 2026: RON95 BUDI95 RM1.99 (eligible Malaysians, monthly quota applies), unsubsidised RON95 RM3.47, RON97 RM3.75. Unsubsidised prices change every Wednesday, so edit the price to match the pump.</p>
-                    </div>
-                  </details>
+                    <details class="card" id="assume">
+                      <summary>Assumptions <span>Target, reserve, fuel use</span></summary>
+                      <div class="db">
+                        <div class="set">
+                          <label>Full-tank target<select id="target"><option value="0.9">90% · 32.4 L</option><option value="0.93">93% · 33.5 L</option><option value="0.95">95% · 34.2 L</option></select></label>
+                          <label>Reserve (last bar)<span class="field"><input id="res" type="number" step="0.1" min="3" max="8" inputmode="decimal"><span>L</span></span></label>
+                          <label>Dashboard range counts to<select id="dashto"><option value="empty">Empty tank (manual)</option><option value="reserve">Low-fuel light</option></select></label>
+                          <label>Fuel use from<select id="conssrc"><option value="dash">Dashboard range</option><option value="manual">Value below</option></select></label>
+                          <label>Fuel use<span class="field"><input id="cons" type="number" step="0.1" min="3" max="12" inputmode="decimal"><span>L/100 km</span></span></label>
+                          <label>Read a bar as<select id="mode"><option value="mid">Middle of bar</option><option value="low">Bottom (cautious)</option></select></label>
+                        </div>
+                      </div>
+                    </details>
+
+                    <details class="card" id="mapd">
+                      <summary>Bar-to-litre map <span>8 bars</span></summary>
+                      <div class="db scroll"><table><thead><tr><th>Bars</th><th>Litres (est.)</th><th>Tank</th></tr></thead><tbody id="map"></tbody></table></div>
+                    </details>
+
+                    <details class="card" id="how">
+                      <summary>How it’s calculated</summary>
+                      <div class="db notes">
+                        <p><b>Bars to litres.</b> The last bar is a separate reserve: the Bezza manual says the low-fuel light comes on below 6.3 L, so bar 1 covers 0–6.3 L. The other 29.7 L are shared by bars 2–8, about 4.24 L each, so 8 bars covers roughly 31.8–36 L. A reading uses the middle of its bar, or the bottom in cautious mode, and the whole bar is shown as the range.</p>
+                        <p><b>Distance.</b> The range on your dashboard is the car's own estimate, from the fuel in the tank and its recent average use. Dividing the fuel the gauge shows by that range gives the same average, for example 25.4 L ÷ 325 km × 100 = 7.8 L/100 km at 6 bars. Distances to the reserve then use it: (fuel − reserve) ÷ fuel use × 100. The range is never turned into litres. It belongs to one reading, so it clears when the bars change and the fuel use it gave carries on. The manual describes it as the distance before the tank is empty; if your car counts to the low-fuel light instead, change it under Assumptions.</p>
+                        <p><b>Targets.</b> Full tank aims for 8 bars at 95% (34.2 L), leaving a little headroom below the brim. Daily aims for the middle of bar 7: reserve + 5.5 × bar size, about 29.6 L (82%) with the 6.3 L reserve, so the gauge settles on 7 bars and you keep a practical buffer above reserve.</p>
+                        <p><b>RM amount.</b> (Target litres − estimated litres) × price per litre, rounded up to the next whole ringgit. Rounding adds less than RM1, under 0.5 L at BUDI95 prices. If you are within 0.5 L of the target, the page treats you as already there, because that is smaller than the gauge can show.</p>
+                        <p><b>Prices.</b> MOF prices for 26 Nov – 2 Dec 2026: RON95 BUDI95 RM1.99 (eligible Malaysians, monthly quota applies), unsubsidised RON95 RM3.47, RON97 RM3.75. Unsubsidised prices change every Wednesday, so edit the price to match the pump.</p>
+                      </div>
+                    </details>
+                  </div>
+
+                  <div class="col col-b">
+                    <section class="card rec" id="rec">
+                      <div class="tabs" role="tablist" aria-label="Refill target">
+                        <button class="tab" role="tab" id="tab-full" data-k="full" aria-selected="true" aria-controls="rec-body"></button>
+                        <button class="tab" role="tab" id="tab-daily" data-k="daily" aria-selected="false" aria-controls="rec-body"></button>
+                      </div>
+                      <div id="rec-body" role="tabpanel" aria-live="polite">
+                      <div class="row"><p class="lbl">Recommended refill</p><span class="lbl" id="rec-tag"></span></div>
+                      <div class="rm" id="rm">RM0</div>
+                      <p class="gives" id="gives"></p>
+                      <p class="exact" id="exact"></p>
+                      <div class="meter" id="meter"></div>
+                      <p class="why" id="why"></p>
+                      <div class="duo" id="duo"></div>
+                      </div>
+                    </section>
+
+                    <details class="card" id="calc-d">
+                      <summary>Calculation <span id="calc-sum"></span></summary>
+                      <div class="db calc" id="calc"></div>
+                    </details>
+
+                    <section class="card" id="quick">
+                      <div class="row"><p class="lbl">Quick refill</p><span class="lbl" id="q-tol">Tank after</span></div>
+                      <div class="qg" id="qg"></div>
+                    </section>
+
+                    <details class="card" id="levels">
+                      <summary>Fill to a level <span id="lv-sum"></span></summary>
+                      <div class="db" id="lv"></div>
+                    </details>
+                  </div>
 
                   <footer>Bar-to-litre figures are assumptions, not Perodua specifications.</footer>
                 </div>
@@ -13849,8 +13920,8 @@
     </script>
     <script>
 // Fuel Assistant tab: the Bezza refill planner from bezza-refill.html. It runs inside a function so its names
-// (render, model, $ ...) stay out of the app's global scope, and it sets --tone on its own wrapper instead of
-// <html>, because the app uses --tone for other cards.
+// (render, model, $ ...) stay out of the app's global scope, and it marks the fuel level on its own wrapper
+// (data-level, data-after) instead of setting --tone on <html>, where the app uses --tone for other cards.
 (() => {
 const CAP = 36, BARS = 8;
 // MOF prices, 26 Nov – 2 Dec 2026
@@ -13860,7 +13931,9 @@ const FUELS = [
   {id:'ron97', p:3.75, n:'RON97'}
 ];
 const TARGETS = [0.9, 0.93, 0.95];
-const TONE = {bad:'var(--red)', warn:'var(--amb)', mid:'var(--or)', ok:'var(--ok)'};
+// Fuel-level colours, in the same bands as the status labels in recommend(): 1 bar, 2 bars, 3-5 and 6-8
+const TONE = {bad:'crit', warn:'low', mid:'mid', ok:'high'};
+const LEVEL = n => TONE[n <= 1 ? 'bad' : n === 2 ? 'warn' : n <= 5 ? 'mid' : 'ok'];
 const clamp = (x,a,b) => Math.min(b, Math.max(a, x));
 const num = (v,d,a,b) => { const x = Number(v); return Number.isFinite(x) ? clamp(x,a,b) : d; };
 const L = x => x.toFixed(1) + ' L';
@@ -13868,43 +13941,57 @@ const L2 = x => x.toFixed(2) + ' L';
 const RM = x => 'RM' + x.toFixed(2);
 const P = x => Math.round(x * 100) + '%';
 const $ = id => document.getElementById(id);
-// stacked tolerance: + on top, − below
-const tol = (up, dn, d = 1, u = '') => `<span class="tol" aria-label="plus ${up.toFixed(d)}, minus ${dn.toFixed(d)}${u}"><i>+${up.toFixed(d)}</i><i>−${dn.toFixed(d)}</i></span>`;
 const plural = n => n + ' bar' + (n === 1 ? '' : 's');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let S = {bars:3, price:1.99, reserve:5, cons:6, mode:'mid', custom:60, target:0.95, tab:'full'};
+// dash = range shown on the dashboard (a reading, km) for the bars in dashBars; cal = fuel use it last gave
+let S = {bars:3, price:1.99, reserve:6.3, cons:6, mode:'mid', custom:60, target:0.95, tab:'full', dash:0, dashBars:0, dashTo:'empty', consSrc:'dash', cal:null};
 try {
   const v = JSON.parse(localStorage.getItem('bezzaRefill') || '{}');
   S.bars = Math.round(num(v.bars,3,1,8)); S.price = num(v.price,1.99,0.5,10);
   // last week's presets → this week's prices
   if (Math.abs(S.price - 3.72) < 0.001) S.price = 3.47;
   if (Math.abs(S.price - 4.00) < 0.001) S.price = 3.75;
-  S.reserve = num(v.reserve,5,3,8); S.cons = num(v.cons,6,3,12);
+  // Reserve now defaults to the manual's 6.3 L low-fuel threshold; stored under a new key so the old 5 L default doesn't carry over
+  S.reserve = num(v.reserveL,6.3,3,8); S.cons = num(v.cons,6,3,12);
+  S.dash = num(v.dash,0,0,1500); S.dashBars = Math.round(num(v.dashBars,0,0,8));
+  S.dashTo = v.dashTo === 'reserve' ? 'reserve' : 'empty'; S.consSrc = v.consSrc === 'manual' ? 'manual' : 'dash';
+  if (v.cal && Number.isFinite(v.cal.c) && v.cal.c >= 2 && v.cal.c <= 20) S.cal = {c: v.cal.c, km: num(v.cal.km,0,0,1500), bars: Math.round(num(v.cal.bars,1,1,8))};
   S.mode = v.mode === 'low' ? 'low' : 'mid'; S.custom = num(v.custom,60,1,500);
   // full-tank target now defaults to 95%; stored under a new key so the old 93% default doesn't carry over
   S.target = TARGETS.includes(Number(v.fullT)) ? Number(v.fullT) : 0.95;
   S.tab = v.tab === 'daily' ? 'daily' : 'full';
 } catch (e) {}
-const save = () => { try { const o = {...S, fullT: S.target}; delete o.target; localStorage.setItem('bezzaRefill', JSON.stringify(o)); } catch (e) {} };
+const save = () => { try { const o = {...S, fullT: S.target, reserveL: S.reserve}; delete o.target; delete o.reserve; localStorage.setItem('bezzaRefill', JSON.stringify(o)); } catch (e) {} };
 
 // ---- fuel model ----
-// Bar 1 = reserve (0 → R litres). Bars 2–8 share the remaining (36 − R) litres equally.
+// Bar 1 = reserve (0 → R litres; the manual puts the low-fuel light at 6.3 L). Bars 2–8 share the remaining (36 − R) litres.
 function model() {
   const R = S.reserve, step = (CAP - R) / 7;
   const band = n => n <= 1 ? [0, R] : [R + (n - 2) * step, R + (n - 1) * step];
   const [lo, hi] = band(S.bars);
   const est = S.mode === 'low' ? (S.bars === 1 ? R * 0.3 : lo) : (lo + hi) / 2;
   const tFull = S.target * CAP;            // 8 bars, default 95% = 34.2 L
-  const tDaily = R + 5.5 * step;           // middle of bar 7 (29.4 L with a 5 L reserve)
-  return {R, step, band, lo, hi, est, space: CAP - est, tFull, tDaily};
+  const tDaily = R + 5.5 * step;           // middle of bar 7 (29.6 L with the 6.3 L reserve)
+  // Fuel use. The dashboard range is the car's own distance estimate, worked out from the fuel in the tank and its
+  // recent average use, so the fuel the gauge shows divided by that range gives the same average. The range is not
+  // turned into litres: litres always come from the gauge. It belongs to one reading, so it only counts while the bars
+  // match; after that the fuel use it gave (S.cal) carries on.
+  const reading = S.dash > 0 && S.dashBars === S.bars;
+  const usable = x => S.dashTo === 'reserve' ? x - R : x;   // fuel the range covers: to empty, or to the low-fuel light
+  let cons = S.cons, consSrc = 'manual', consLo = 0, consHi = 0;
+  if (S.consSrc === 'dash' && reading && usable(est) > 0.5) {
+    cons = clamp(usable(est) / S.dash * 100, 2, 20); consSrc = 'reading';
+    consLo = Math.max(0, usable(lo)) / S.dash * 100; consHi = usable(hi) / S.dash * 100;
+  } else if (S.consSrc === 'dash' && S.cal) { cons = S.cal.c; consSrc = 'saved'; }
+  return {R, step, band, lo, hi, est, space: CAP - est, tFull, tDaily, reading, usable, cons, consSrc, consLo, consHi};
 }
 const TGT = {
   full: {name:'Full tank', bars:8},
   daily: {name:'Daily', bars:7}
 };
 const barsFor = (l, m) => l <= 0.05 ? 0 : l <= m.R ? 1 : clamp(Math.ceil((l - m.R) / m.step - 1e-9) + 1, 1, BARS);
-const km = (l, m) => Math.max(0, l - m.R) / S.cons * 100;
+const km = (l, m) => Math.max(0, l - m.R) / m.cons * 100;   // distance until the reserve
 const buy = (rm, m) => { const add = Math.min(rm / S.price, m.space); return {add, after: m.est + add, capped: rm / S.price > m.space + 1e-9}; };
 
 // Recommendation for one target ('full' = 8 bars at S.target, 'daily' = middle of bar 7).
@@ -13934,6 +14021,7 @@ $('dial').innerHTML = Array.from({length: BARS}, (_, i) => {
 }).join('');
 $('fuels').innerHTML = FUELS.map(f => `<button data-p="${f.p}" aria-pressed="false">${f.n}<b>${f.p.toFixed(2)}</b></button>`).join('');
 $('price').value = S.price.toFixed(2); $('res').value = S.reserve; $('cons').value = S.cons; $('mode').value = S.mode; $('target').value = String(S.target);
+$('dashto').value = S.dashTo; $('conssrc').value = S.consSrc;
 
 function tween(el, to, fmt) {
   const from = el._v ?? to; el._v = to;
@@ -13953,7 +14041,10 @@ let lastTab = S.tab;
 function render(keepFocus) {
   const m = model(), both = {full: recommend(m, 'full'), daily: recommend(m, 'daily')};
   const r = both[S.tab], tone = TONE[r.tone], afterBars = r.rm ? barsFor(r.after, m) : S.bars;
-  const up = m.hi - m.est, dn = m.est - m.lo, kmT = x => x / S.cons * 100;
+  const up = m.hi - m.est, dn = m.est - m.lo;
+  // keep the fuel use a reading gives, so it still applies once the bars change
+  if (m.consSrc === 'reading' && (!S.cal || Math.abs(S.cal.c - m.cons) > 1e-9 || S.cal.km !== S.dash || S.cal.bars !== S.bars)) { S.cal = {c: m.cons, km: S.dash, bars: S.bars}; save(); }
+  const EST = '<span class="src">est.</span>', READ = '<span class="src act">reading</span>';
 
   // target tabs: each shows its own amount so both can be compared at a glance
   ['full', 'daily'].forEach(k => {
@@ -13965,7 +14056,8 @@ function render(keepFocus) {
   if (lastTab !== S.tab && !calm) { const rb = $('rec-body'); rb.classList.remove('swap'); void rb.offsetWidth; rb.classList.add('swap'); }
   lastTab = S.tab;
   const fuel = FUELS.find(f => Math.abs(f.p - S.price) < 0.001);
-  $('bz-app').style.setProperty('--tone', tone);
+  // current level, and the level the recommended refill reaches
+  $('bz-app').dataset.level = tone; $('bz-app').dataset.after = LEVEL(afterBars);
 
   // gauge
   document.querySelectorAll('.sg').forEach(el => {
@@ -13977,12 +14069,22 @@ function render(keepFocus) {
   $('status').textContent = r.status;
   tween($('lit'), m.est, v => v.toFixed(1));
   $('tol-lbl').textContent = S.mode === 'low' ? 'Cautious reading' : `±${up.toFixed(1)} L per bar reading`;
-  $('pct').innerHTML = `<b>${P(m.est / CAP)}</b> · ${m.lo.toFixed(1)}–${m.hi.toFixed(1)} L range`;
+  $('pct').innerHTML = `<b>${P(m.est / CAP)}</b> · ${m.lo.toFixed(1)}–${m.hi.toFixed(1)} L range ${EST}`;
   $('bars').innerHTML = `${plural(S.bars)}<span>${S.bars === 1 ? 'reserve' : 'tap the dial or use ±'}</span>`;
   $('dn').disabled = S.bars <= 1; $('up').disabled = S.bars >= 8;
+  // dashboard range: the reading, and what it does to fuel use
+  const dashEl = $('dash');
+  if (document.activeElement !== dashEl) dashEl.value = m.reading ? String(S.dash) : '';
+  const to = S.dashTo === 'reserve' ? 'to the low-fuel light' : 'to empty';
+  $('dash-note').innerHTML = m.consSrc === 'reading'
+    ? `${S.dash} km ${to} at ${plural(S.bars)} → fuel use <b>${m.cons.toFixed(1)} L/100 km</b> ${EST} (${m.consLo.toFixed(1)}–${m.consHi.toFixed(1)} across the bar)`
+    : m.reading ? `Shown as a reading. Fuel use comes from Assumptions: <b>${S.cons.toFixed(1)} L/100 km</b>.`
+    : m.consSrc === 'saved' ? `Fuel use <b>${m.cons.toFixed(1)} L/100 km</b> from your ${S.cal.km} km reading at ${plural(S.cal.bars)}. Enter today's range to update it.`
+    : S.consSrc === 'dash' ? `Enter the range your Bezza shows to calibrate fuel use. Until then it is assumed at <b>${S.cons.toFixed(1)} L/100 km</b>.`
+    : `Fuel use comes from Assumptions: <b>${S.cons.toFixed(1)} L/100 km</b>.`;
   const w = $('warn');
   w.classList.toggle('show', S.bars <= 2);
-  w.style.setProperty('--wc', S.bars === 1 ? 'var(--red)' : 'var(--amb)');
+  w.style.setProperty('--wc', S.bars === 1 ? 'var(--lv-crit-ink)' : 'var(--lv-low-ink)');
   $('warn-t').textContent = S.bars === 1 ? 'On the reserve bar. Refill now.' : 'One bar above reserve. Refill today.';
 
   // recommendation
@@ -13994,8 +14096,9 @@ function render(keepFocus) {
   $('exact').innerHTML = r.rm ? `Exact for ${L(r.tL)} (${P(r.tL / CAP)}): <b>${RM(r.exact)}</b> for <b>${L2(r.need)}</b>` : `Target ${L(r.tL)} · ${P(r.tL / CAP)}`;
   $('meter').innerHTML = meter(m, r.after, false, r.tL);
   $('why').textContent = r.why;
-  $('duo').innerHTML = `<div><span class="lbl">To reserve now</span><b>${S.bars === 1 ? 'On reserve' : Math.round(km(m.est, m)) + ' km' + tol(kmT(up), kmT(Math.min(dn, m.est - m.R)), 0, ' km')}</b></div>`
-    + `<div><span class="lbl">${r.rm ? 'After refill' : 'Full tank'}</span><b>${r.rm ? Math.round(km(r.after, m)) + ' km' + tol(kmT(Math.min(up, CAP - r.after)), kmT(dn), 0, ' km') : RM(m.space * S.price)}</b></div>`;
+  $('duo').innerHTML = `<div><span class="lbl">To reserve now ${EST}</span><b>${S.bars === 1 ? 'On reserve' : Math.round(km(m.est, m)) + ' km'}</b></div>`
+    + `<div><span class="lbl">${r.rm ? 'After refill' : 'Full tank'} ${EST}</span><b>${r.rm ? Math.round(km(r.after, m)) + ' km' : RM(m.space * S.price)}</b></div>`
+    + (m.reading ? `<div><span class="lbl">Dashboard ${to} ${READ}</span><b>${S.dash} km</b></div>` : '');
 
   // worked calculation
   const [tbLo, tbHi] = m.band(r.tBars);
@@ -14003,6 +14106,10 @@ function render(keepFocus) {
   $('calc').innerHTML = [
     ['Reserve (bar 1)', L(m.R), `Bars 2–8: (36 − ${m.R}) ÷ 7 = ${L2(m.step)} per bar`],
     [`Gauge: ${plural(S.bars)}`, L2(m.est), `Bar range ${m.lo.toFixed(2)}–${m.hi.toFixed(2)} L, ${S.mode === 'low' ? 'cautious (bottom of bar)' : 'middle of bar'} · +${up.toFixed(2)} / −${dn.toFixed(2)} L`],
+    ['Fuel use', m.cons.toFixed(2) + ' L/100 km', m.consSrc === 'reading'
+      ? `${S.dashTo === 'reserve' ? `(${m.est.toFixed(2)} − ${m.R}) L` : L2(m.est)} ÷ ${S.dash} km dashboard range × 100 · ${m.consLo.toFixed(2)}–${m.consHi.toFixed(2)} across the bar`
+      : m.consSrc === 'saved' ? `From your ${S.cal.km} km dashboard reading at ${plural(S.cal.bars)}` : 'Set in Assumptions (not calibrated)'],
+    ['To reserve now', S.bars === 1 ? 'On reserve' : Math.round(km(m.est, m)) + ' km', `(${m.est.toFixed(2)} − ${m.R}) L ÷ ${m.cons.toFixed(2)} L/100 km × 100`],
     r.kind === 'daily'
       ? [`Daily target: middle of bar 7`, L2(r.tL), `${m.R} + 5.5 × ${m.step.toFixed(2)} L = ${(r.tL / CAP * 100).toFixed(1)}% · bar 7 is ${tbLo.toFixed(2)}–${tbHi.toFixed(2)} L`]
       : [`Full target: ${P(S.target)} × 36 L`, L2(r.tL), `Inside the 8th bar (${tbLo.toFixed(2)}–36 L)`],
@@ -14028,8 +14135,8 @@ function render(keepFocus) {
       : bars <= 2 ? '<span class="tag t-low">Low</span>' : '';
     const info = `<span class="v">+<b>${L(x.add)}</b> → <b>${P(x.after / CAP)}</b> · <span style="white-space:nowrap">${plural(bars)}</span></span><span class="v">${x.capped ? `Tank full at ${RM(m.space * S.price)}` : Math.round(km(x.after, m)) + ' km to reserve'}</span><div class="mini">${meter(m, x.after, true)}</div>`;
     return i === 4
-      ? `<div class="q wide${i === best ? ' best' : ''}"><label class="field" for="custom"><span>RM</span><input id="custom" type="number" inputmode="decimal" min="1" max="500" step="1" value="${S.custom}" aria-label="Custom amount in RM"></label><div style="display:grid;gap:4px"><span class="v">Your amount ${tag}</span>${info}</div></div>`
-      : `<div class="q${i === best ? ' best' : ''}"><span class="k">RM${a}${tag}</span>${info}</div>`;
+      ? `<div class="q wide${i === best ? ' best' : ''}" data-level="${LEVEL(bars)}"><label class="field" for="custom"><span>RM</span><input id="custom" type="number" inputmode="decimal" min="1" max="500" step="1" value="${S.custom}" aria-label="Custom amount in RM"></label><div style="display:grid;gap:4px"><span class="v">Your amount ${tag}</span>${info}</div></div>`
+      : `<div class="q${i === best ? ' best' : ''}" data-level="${LEVEL(bars)}"><span class="k">RM${a}${tag}</span>${info}</div>`;
   }).join('');
   const ci = $('custom');
   ci.addEventListener('input', () => { const v = Number(ci.value); if (v >= 1 && v <= 500) { S.custom = v; save(); render(true); } });
@@ -14054,7 +14161,8 @@ function render(keepFocus) {
 }
 
 // ---- events ----
-const setBars = n => { const v = clamp(n, 1, 8); if (v === S.bars) return; S.bars = v; save(); render(); try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} };
+// A new bar reading clears the dashboard range, which belonged to the old one; the fuel use it gave is kept in S.cal
+const setBars = n => { const v = clamp(n, 1, 8); if (v === S.bars) return; S.bars = v; S.dash = 0; save(); render(); try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} };
 $('dial').addEventListener('click', e => { const el = e.target.closest('.sg'); if (el) setBars(+el.dataset.n); });
 $('dn').addEventListener('click', () => setBars(S.bars - 1));
 $('up').addEventListener('click', () => setBars(S.bars + 1));
@@ -14070,6 +14178,10 @@ $('target').addEventListener('change', () => { const v = Number($('target').valu
 $('res').addEventListener('input', () => { const v = Number($('res').value); if (v >= 3 && v <= 8) { S.reserve = v; save(); render(); } });
 $('cons').addEventListener('input', () => { const v = Number($('cons').value); if (v >= 3 && v <= 12) { S.cons = v; save(); render(); } });
 $('mode').addEventListener('change', () => { S.mode = $('mode').value === 'low' ? 'low' : 'mid'; save(); render(); });
+$('dash').addEventListener('input', () => { const v = Number($('dash').value); S.dash = v >= 1 && v <= 1500 ? v : 0; S.dashBars = S.bars; save(); render(); });
+$('dash').addEventListener('blur', () => render());
+$('dashto').addEventListener('change', () => { S.dashTo = $('dashto').value === 'reserve' ? 'reserve' : 'empty'; save(); render(); });
+$('conssrc').addEventListener('change', () => { S.consSrc = $('conssrc').value === 'manual' ? 'manual' : 'dash'; save(); render(); });
 render();
 })();
     </script>
