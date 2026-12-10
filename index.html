@@ -2310,6 +2310,240 @@
             #tab15 .bz .step button:not(:disabled):hover{background:var(--surface-3)}
         }
         @media(prefers-reduced-motion:reduce){#tab15 .bz,#tab15 .bz *,#tab15 .bz *::before,#tab15 .bz *::after{animation:none!important;transition:none!important}}
+        /* ---------- Tax Relief: Malaysia tax relief calculator ----------
+           Embedded from tax-relief.html. Every rule is scoped to the wrapper .trc, which stands in for the
+           page's <body> and :root. Neutral colours come from the app's theme tokens, so the module follows the
+           light and dark switch; the accent colours keep the page's own light and dark values (html.dark). */
+        #tab16 .trc{--fh:"Space Grotesk",system-ui,sans-serif;--fn:"DM Sans",system-ui,sans-serif;--bg:var(--page);--pan:var(--surface);--soft:var(--surface-2);--fld:var(--surface);--mut:var(--muted);--teal:var(--accent);--tsoft:var(--accent-soft);--head:var(--accent-soft);--foot:var(--surface-2);--on:var(--on-accent);--sh:rgba(24,24,27,.05);--sky:#3463c4;--ssoft:#e5edfb;--cla:#c4432e;--csoft:#fbe8e4;--c-neu:#8a98a5;--c-rel:#3463c4;--c-ch:#0a9488;--c-tx:#c4432e}
+        html.dark #tab16 .trc{--sh:rgba(0,0,0,.3);--sky:#86acf2;--ssoft:#1d2433;--cla:#ff8a77;--csoft:#352120;--c-neu:#6c6c73;--c-rel:#5b8ee6;--c-ch:#1fa79d;--c-tx:#ee6a55}
+        #tab16 .trc,#tab16 .trc *,#tab16 .trc *::before,#tab16 .trc *::after{box-sizing:border-box;min-width:0}
+        #tab16 .trc{display:grid;gap:var(--stack);color:var(--ink);font:16px/1.55 var(--fn);font-variant-numeric:tabular-nums;font-feature-settings:normal;overflow-x:clip}
+        #tab16 .trc h2,#tab16 .trc h3,#tab16 .trc .hd{font-family:var(--fh);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+        #tab16 .trc .n{font-family:var(--fn);font-variant-numeric:tabular-nums;white-space:nowrap}
+        #tab16 .trc .big,#tab16 .trc .led,#tab16 .trc .stats,#tab16 .trc .wv,#tab16 .trc .cap,#tab16 .trc .rm,#tab16 .trc .kamt,#tab16 .trc .br,#tab16 .trc .ru,#tab16 .trc .bu,#tab16 .trc .wr,#tab16 .trc .dt td,#tab16 .trc .cfig text,#tab16 .trc .in input,#tab16 .trc select.s{font-family:var(--fn)}
+        #tab16 .trc button,#tab16 .trc select,#tab16 .trc input{font:inherit;color:inherit}
+        #tab16 .trc button{cursor:pointer}
+        #tab16 .trc :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+        #tab16 .trc a{color:var(--teal);text-decoration:underline}
+        #tab16 .trc .hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+        #tab16 .trc [hidden]{display:none!important}
+        @media (prefers-reduced-motion:reduce){#tab16 .trc *,#tab16 .trc *::before,#tab16 .trc *::after{animation:none!important;transition:none!important}}
+        #tab16 .trc .top{background:var(--head);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,32px)}
+        #tab16 .trc .top .ttl{font-size:clamp(28px,4vw,40px);margin:0 0 6px;text-wrap:balance}
+        #tab16 .trc .top p{margin:0;color:var(--mut);max-width:64ch;font-size:15px}
+        #tab16 .trc .trow>div:first-child{flex:1 1 480px}
+        #tab16 .trc .trow{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between}
+        #tab16 .trc .tl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+        #tab16 .trc .ya{display:inline-flex;align-items:center;gap:8px;background:var(--pan);border:1px solid var(--line);color:var(--teal);border-radius:999px;padding:4px 5px 4px 14px;font-weight:700;font-size:15px}
+        #tab16 .trc .ya select{border:0;background:var(--tsoft);color-scheme:inherit;border-radius:999px;padding:0 12px;font-weight:700;color:var(--ink);min-height:36px;font-size:16px}
+        #tab16 .trc .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+        /* Icon-only actions. The tooltip is the button's data-hint, shown on hover and keyboard focus; the two end buttons
+           align theirs inward so the wrapper's overflow-x:clip never cuts one off. Their names come from aria-label. */
+        #tab16 .trc .ib{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font-size:17px;line-height:1;transition:border-color .15s,background .15s,color .15s,transform .15s}
+        #tab16 .trc .ib:hover{border-color:var(--teal)}
+        #tab16 .trc .ib:active{transform:scale(.94)}
+        #tab16 .trc .ib.pri{background:var(--teal);border-color:var(--teal);color:var(--on)}
+        #tab16 .trc .ib.pri:hover{filter:brightness(1.08)}
+        #tab16 .trc .ib.warn{color:var(--cla)}
+        #tab16 .trc .ib.warn:hover{border-color:var(--cla)}
+        #tab16 .trc .ib.armed{background:var(--cla);border-color:var(--cla);color:var(--pan)}
+        #tab16 .trc .ib.ok{background:var(--tsoft);border-color:var(--teal);color:var(--teal)}
+        #tab16 .trc .ib::after{content:attr(data-hint);position:absolute;bottom:calc(100% + 8px);left:50%;z-index:5;transform:translate(-50%,4px);padding:6px 9px;border-radius:7px;background:var(--ink);color:var(--bg);font:600 12px/1.2 var(--fn);letter-spacing:0;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,transform .15s,visibility .15s}
+        #tab16 .trc .acts .ib:first-child::after{left:0;transform:translateY(4px)}
+        #tab16 .trc .acts .ib:last-child::after{left:auto;right:0;transform:translateY(4px)}
+        @media (hover:hover){        #tab16 .trc .ib:hover::after{opacity:1;visibility:visible;transform:translate(-50%,0)}        #tab16 .trc .acts .ib:first-child:hover::after,        #tab16 .trc .acts .ib:last-child:hover::after{transform:none}}
+        #tab16 .trc .ib:focus-visible::after,        #tab16 .trc .ib.armed::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
+        #tab16 .trc .acts .ib:first-child:focus-visible::after,        #tab16 .trc .acts .ib.armed:last-child::after,        #tab16 .trc .acts .ib:last-child:focus-visible::after{transform:none}
+        #tab16 .trc .acts .sep{width:1px;height:28px;background:var(--line);margin:0 2px}
+        #tab16 .trc .prog{margin-top:18px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+        #tab16 .trc .pbar{flex:1 1 160px;height:8px;border-radius:9px;background:var(--line);overflow:hidden;max-width:420px}
+        #tab16 .trc .pbar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+        #tab16 .trc .main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
+        #tab16 .trc .side{grid-column:2;grid-row:1;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;display:grid;gap:16px;scrollbar-width:thin;border-radius:var(--radius)}
+        #tab16 .trc .card{background:var(--pan);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px var(--sh)}
+        #tab16 .trc #tr-form{grid-column:1;grid-row:1}
+        @media(max-width:900px){#tab16 .trc .main{display:flex;flex-direction:column}
+        #tab16 .trc .side{display:contents}
+        #tab16 .trc #tr-sum{order:1}
+        #tab16 .trc #tr-form{order:2}
+        #tab16 .trc #tr-detail{order:3}}
+        #tab16 .trc #tr-sum .lab{font-size:15px;color:var(--mut);margin:0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+        #tab16 .trc .tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--tsoft);color:var(--teal)}
+        #tab16 .trc .tag.p{background:var(--csoft);color:var(--cla)}
+        #tab16 .trc .blab{margin:14px 0 0;font-weight:700;font-size:16px}
+        #tab16 .trc .big{font-size:clamp(40px,6vw,62px);line-height:1.05;font-weight:700;margin:2px 0 6px;letter-spacing:-.02em}
+        #tab16 .trc .ref{color:var(--teal)}
+        #tab16 .trc .pay{color:var(--cla)}
+        #tab16 .trc .eq{font-size:15px;color:var(--mut);margin:0 0 16px}
+        #tab16 .trc .split{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+        #tab16 .trc .split span{display:block;height:100%;transition:width .3s}
+        #tab16 .trc .s-rel{background:repeating-linear-gradient(135deg,var(--ssoft) 0 6px,color-mix(in srgb,var(--c-rel) 60%,var(--ssoft)) 6px 8px)}
+        #tab16 .trc .s-ch{background:var(--c-ch)}
+        #tab16 .trc .s-tx{background:var(--c-tx)}
+        #tab16 .trc .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin:8px 0 12px}
+        #tab16 .trc .key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+        #tab16 .trc .led{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto}
+        #tab16 .trc .led dt,#tab16 .trc .led dd{margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+        #tab16 .trc .led dd{text-align:right;font-weight:500;padding-left:12px}
+        #tab16 .trc .led .t{font-weight:700}
+        #tab16 .trc .led small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+        #tab16 .trc .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+        #tab16 .trc .stats div{background:var(--soft);border-radius:10px;padding:10px}
+        #tab16 .trc .stats b{display:block;font-size:19px}
+        #tab16 .trc .stats span{font-size:13px;color:var(--mut);line-height:1.3;display:block}
+        #tab16 .trc .seec{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;color:var(--teal)}
+        #tab16 .trc #tr-detail h2{font-size:22px;margin:0 0 4px}
+        #tab16 .trc #tr-detail h3{font-size:17px;margin:22px 0 4px}
+        #tab16 .trc .br{display:grid;grid-template-columns:minmax(0,8.5em) 2.6em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+        #tab16 .trc .bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+        #tab16 .trc .bar i{display:block;height:100%;background:var(--c-rel);transition:width .3s}
+        #tab16 .trc .br.cur{font-weight:700}
+        #tab16 .trc .br.cur .bar i{background:var(--c-tx)}
+        #tab16 .trc .br.t{font-weight:700;border-top:1px solid var(--line);padding-top:8px}
+        #tab16 .trc .ru .bar i{background:var(--teal)}
+        #tab16 .trc .bh{color:var(--mut);font-size:13px;border-bottom:1px solid var(--line)}
+        #tab16 .trc .ru{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:14px;padding:6px 0}
+        #tab16 .trc .ru .bar{grid-column:1/-1;height:8px}
+        #tab16 .trc .ru .bar i.full{background:var(--cla)}
+        #tab16 .trc .disc{font-size:13px;color:var(--mut);margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+        #tab16 .trc #tr-form{display:grid;gap:12px}
+        #tab16 .trc .lnk{border:0;background:none;color:var(--sky);font-weight:700;min-height:44px;padding:0 4px;text-decoration:underline}
+        #tab16 .trc .sec{background:var(--pan);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 3px var(--sh)}
+        #tab16 .trc .sh{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;padding:12px 18px;cursor:pointer;min-height:66px}
+        #tab16 .trc .sh:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+        #tab16 .trc .st{flex:1}
+        #tab16 .trc .st b{font-family:var(--fh);font-size:18px;display:block;line-height:1.2;letter-spacing:-.01em}
+        #tab16 .trc .st small{color:var(--mut);font-size:14px}
+        #tab16 .trc .prg{width:40px;height:40px;flex:none;position:relative}
+        #tab16 .trc .prg svg{display:block;width:40px;height:40px;transform:rotate(-90deg)}
+        #tab16 .trc .prg circle{fill:none;stroke-width:4}
+        #tab16 .trc .prg .bg{stroke:var(--line)}
+        #tab16 .trc .prg .fg{stroke:var(--teal);stroke-linecap:round;stroke-dasharray:100.53;transition:stroke-dashoffset .3s}
+        #tab16 .trc .prg em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:var(--mut)}
+        #tab16 .trc .sec.ok .prg em{color:var(--teal);font-size:16px}
+        #tab16 .trc .chev{width:11px;height:11px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 0;flex:none}
+        #tab16 .trc .sec.open .chev{transform:rotate(-135deg);margin:4px 4px 0 0}
+        #tab16 .trc .sb{display:none;padding:2px 18px 18px;border-top:1px solid var(--line)}
+        #tab16 .trc .sec.open .sb{display:block}
+        #tab16 .trc .sb h3{font-size:16px;margin:18px 0 0}
+        #tab16 .trc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5em),1fr));gap:14px 16px;margin-top:12px}
+        #tab16 .trc .fld{display:grid;gap:4px;align-content:start}
+        #tab16 .trc .fl{font-size:14px;font-weight:600;line-height:1.35}
+        #tab16 .trc .fld small{font-size:13px;color:var(--mut);line-height:1.4}
+        #tab16 .trc .am .lnk{min-height:0;padding:0;font-size:13px}
+        #tab16 .trc .in{display:flex;align-items:center;border:1px solid color-mix(in srgb,var(--mut) 35%,transparent);border-radius:10px;background:var(--fld);min-height:44px;padding-left:10px}
+        #tab16 .trc .in:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+        #tab16 .trc .in i{font-style:normal;color:var(--mut);font-size:14px;margin-right:6px}
+        #tab16 .trc .in input{border:0;background:transparent;font-size:16px;padding:9px 10px 9px 0;width:100%;outline:none;font-variant-numeric:tabular-nums}
+        #tab16 .trc .in input:disabled{color:var(--mut)}
+        #tab16 .trc select.s{min-height:44px;border-radius:10px;border:1px solid color-mix(in srgb,var(--mut) 35%,transparent);background:var(--fld);padding:0 10px;font-size:16px;width:100%}
+        #tab16 .trc .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;min-height:44px;padding-top:8px;cursor:pointer;line-height:1.4}
+        #tab16 .trc .chk input{width:20px;height:20px;accent-color:var(--teal);margin:1px 0 0;flex:none}
+        #tab16 .trc .sf{display:flex;justify-content:flex-end;margin-top:16px}
+        #tab16 .trc .done{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--teal);color:var(--on);font-weight:700}
+        #tab16 .trc .sec.ok .done{background:var(--tsoft);color:var(--teal)}
+        #tab16 .trc .rc{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;background:var(--soft)}
+        #tab16 .trc .sec.ok{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+        #tab16 .trc .rh{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;align-items:baseline}
+        #tab16 .trc .rh b{font-family:var(--fh);font-size:16px}
+        #tab16 .trc .cap{font-size:13px;color:var(--mut);white-space:nowrap}
+        #tab16 .trc .rc .grid{margin-top:10px}
+        #tab16 .trc .mt{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:12px}
+        #tab16 .trc .mt i{display:block;height:100%;background:var(--teal);width:0;transition:width .25s}
+        #tab16 .trc .rm{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px;gap:4px 10px;flex-wrap:wrap}
+        #tab16 .trc .rm b{color:var(--ink)}
+        #tab16 .trc .rm .over{color:var(--cla);font-weight:600}
+        #tab16 .trc .rc.no{opacity:.7}
+        #tab16 .trc .rc.no .rh b{color:var(--mut)}
+        #tab16 .trc .why{font-size:13px;color:var(--cla);margin:8px 0 0}
+        #tab16 .trc .auto{font-family:var(--fn);font-size:12px;font-weight:700;color:var(--teal);background:var(--tsoft);padding:1px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+        #tab16 .trc .kh{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:600;font-size:15px;flex-wrap:wrap}
+        #tab16 .trc .step{min-width:44px;min-height:44px;border-radius:10px;border:1px solid color-mix(in srgb,var(--mut) 35%,transparent);background:var(--pan);color:var(--teal);font-size:20px;font-weight:700}
+        #tab16 .trc .kh b{min-width:2ch;text-align:center;font-size:20px}
+        #tab16 .trc .kid{display:grid;grid-template-columns:minmax(0,5.5em) minmax(0,1.7fr) minmax(0,1fr);gap:10px 12px;align-items:end;padding:14px 0 6px;border-top:1px dashed var(--line);margin-top:12px}
+        #tab16 .trc .kid .chk{grid-column:1/3;padding-top:0}
+        #tab16 .trc .kid .x{justify-self:end;border:0;background:none;color:var(--cla);font-weight:600;min-height:44px;text-decoration:underline}
+        #tab16 .trc .kamt{grid-column:1/-1;margin:0;font-size:14px;color:var(--mut)}
+        #tab16 .trc .kamt b{color:var(--ink)}
+        @media(max-width:600px){#tab16 .trc .kid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+        #tab16 .trc .kid .edu{grid-column:1/-1;order:3}
+        #tab16 .trc .kid .chk{grid-column:1/-1}}
+        #tab16 .trc .chb h2{font-size:clamp(24px,3vw,32px);margin:0 0 4px}
+        #tab16 .trc .chb>.hint{font-size:15px}
+        #tab16 .trc .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+        @media(max-width:900px){#tab16 .trc .cg{grid-template-columns:minmax(0,1fr)}}
+        #tab16 .trc .cc{margin:0;background:var(--pan);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:0 1px 3px var(--sh)}
+        #tab16 .trc .cc h3{font-size:18px;margin:0}
+        #tab16 .trc .cc figcaption p{margin:4px 0 12px;font-size:14px;color:var(--mut)}
+        #tab16 .trc .wr,#tab16 .trc .bu{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(6.5em,auto);gap:10px;align-items:center;padding:6px 4px;font-size:14px;border-radius:6px;cursor:default}
+        #tab16 .trc .wr:hover,#tab16 .trc .wr:focus-visible,#tab16 .trc .bu:hover,#tab16 .trc .bu:focus-visible{background:var(--soft)}
+        #tab16 .trc .wr.tot .wl,#tab16 .trc .wr.tot .wv{font-weight:700}
+        #tab16 .trc .wt{position:relative;height:22px}
+        #tab16 .trc .wt i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:2px;transition:left .3s,width .3s}
+        #tab16 .trc .wt .z{position:absolute;top:-5px;bottom:-5px;width:1px;background:var(--mut)}
+        #tab16 .trc .wv{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+        #tab16 .trc .wv small{color:var(--mut);font-weight:400}
+        #tab16 .trc .k-inc{background:var(--c-neu)}
+        #tab16 .trc .k-ch{background:var(--c-ch)}
+        #tab16 .trc .k-tx{background:var(--c-tx)}
+        #tab16 .trc .k-reb{background:var(--c-rel)}
+        #tab16 .trc .k-rel{background:repeating-linear-gradient(135deg,var(--c-rel) 0 5px,color-mix(in srgb,var(--c-rel) 55%,var(--pan)) 5px 8px)}
+        #tab16 .trc .k-gift{background:color-mix(in srgb,var(--c-rel) 55%,var(--pan))}
+        #tab16 .trc .k-tr{background:color-mix(in srgb,var(--c-ch) 18%,var(--pan))}
+        #tab16 .trc .bt2{position:relative;height:16px}
+        #tab16 .trc .bt2 i{position:absolute;left:0;border-radius:4px;transition:width .3s}
+        #tab16 .trc .bt2 .tr{top:0;bottom:0}
+        #tab16 .trc .bt2 .fl{top:3px;bottom:3px;background:var(--c-ch);border-radius:3px}
+        #tab16 .trc .cfig{position:relative;height:300px}
+        #tab16 .trc .cfig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+        #tab16 .trc .cfig text{font:13px var(--fn);fill:var(--mut);font-variant-numeric:tabular-nums}
+        #tab16 .trc .cfig .yl{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--pan);stroke-width:4px}
+        #tab16 .trc .ckey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin:0 0 8px}
+        #tab16 .trc .ckey i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+        #tab16 .trc .tbl{margin-top:16px}
+        #tab16 .trc .tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--teal)}
+        #tab16 .trc .dt{border-collapse:collapse;width:100%;font-size:14px;background:var(--pan)}
+        #tab16 .trc .dt th,#tab16 .trc .dt td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+        #tab16 .trc .dt td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+        #tab16 .trc .dt .sh2 th{background:var(--soft);font-family:var(--fh)}
+        #tab16 .trc #tr-tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);font:13px/1.45 var(--fn);padding:8px 11px;border-radius:8px;white-space:pre-line;max-width:270px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+        @media(max-width:600px){#tab16 .trc .wr,#tab16 .trc .bu{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) minmax(5.5em,auto);gap:8px}
+        #tab16 .trc .cfig{height:260px}
+        #tab16 .trc .bu .wv small{display:block}}
+        #tab16 .trc .setb{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,2.4vw,28px)}
+        #tab16 .trc .setb summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;min-height:44px;list-style:none}
+        #tab16 .trc .setb summary::-webkit-details-marker{display:none}
+        #tab16 .trc .setb summary h2{margin:0;font-size:clamp(22px,3vw,28px)}
+        #tab16 .trc .setb summary span{color:var(--mut);font-size:15px}
+        #tab16 .trc .setb summary h2::after{content:" +";color:var(--teal)}
+        #tab16 .trc .setb details[open] summary h2::after{content:" −"}
+        #tab16 .trc .cfgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;margin-top:16px}
+        @media(max-width:820px){#tab16 .trc .cfgg{grid-template-columns:minmax(0,1fr)}}
+        #tab16 .trc .cfgg h3{font-size:17px;margin:12px 0 6px}
+        #tab16 .trc .scroll{overflow-x:auto}
+        #tab16 .trc .bt{border-collapse:collapse;width:100%;font-size:14px}
+        #tab16 .trc .bt th{text-align:left;font-weight:600;color:var(--mut);padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+        #tab16 .trc .bt td{padding:4px 6px;border-bottom:1px solid var(--line)}
+        #tab16 .trc .bt td.n{text-align:right}
+        #tab16 .trc .bt input,#tab16 .trc .cin{width:100%;min-width:6em;min-height:40px;font-size:16px;border:1px solid color-mix(in srgb,var(--mut) 35%,transparent);border-radius:8px;padding:0 8px;background:var(--fld)}
+        #tab16 .trc .bt .x{border:0;background:none;color:var(--cla);min-height:40px;font-weight:600}
+        #tab16 .trc .lim{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
+        #tab16 .trc .cfga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+        #tab16 .trc .cfga .fld{display:flex;gap:8px;align-items:center}
+        #tab16 .trc .sbtn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--teal);background:transparent;color:var(--teal);font-weight:600}
+        #tab16 .trc .cfga .cin{width:9em;min-height:44px}
+        #tab16 .trc .refs{background:var(--foot);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+        @media(max-width:760px){#tab16 .trc .refs{grid-template-columns:minmax(0,1fr)}}
+        #tab16 .trc .refs a{color:var(--sky)}
+        #tab16 .trc .refs h2{font-size:22px;margin:0 0 10px}
+        #tab16 .trc .refs ul{margin:0;padding-left:18px;display:grid;gap:8px;list-style:disc}
+        #tab16 .trc .refs p{margin:0 0 10px;color:var(--mut);max-width:64ch}
+        #tab16 .trc #tr-mbar{display:none}
+        @media(max-width:900px){#tab16 .trc #tr-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:space-between;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--pan);border-top:1px solid var(--line);font-weight:700;transform:translateY(110%);transition:transform .25s}
+        #tab16 .trc #tr-mbar.on{transform:none}
+        #tab16 .trc{padding-bottom:70px}}
+        body.at-page-bottom #tab16 .trc #tr-mbar{transform:translateY(110%)}
+        #tab16 .trc #tr-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;max-width:calc(100vw - 32px)}
         @media (max-width: 1100px) {
             .epp-chart-grid { grid-template-columns: minmax(0, 1fr); }
         }
@@ -2490,6 +2724,7 @@
                     <label class="tab-visibility-option" for="showTab13"><input id="showTab13" type="checkbox" data-tab-id="tab13"><span data-i18n="tab_homestay">Homestay Quotation</span></label>
                     <label class="tab-visibility-option" for="showTab14"><input id="showTab14" type="checkbox" data-tab-id="tab14"><span data-i18n="tab_cc_tracker">Card Commitments</span></label>
                     <label class="tab-visibility-option" for="showTab15"><input id="showTab15" type="checkbox" data-tab-id="tab15"><span data-i18n="tab_fuel">Fuel Assistant</span></label>
+                    <label class="tab-visibility-option" for="showTab16"><input id="showTab16" type="checkbox" data-tab-id="tab16"><span data-i18n="tab_tax_relief">Tax Relief</span></label>
                 </div>
                 <button id="btnTheme" type="button" onclick="toggleTheme()" class="icon-btn is-square" aria-label="Switch between light and dark mode">
                     <i class="fa-solid fa-moon" id="iconTheme" aria-hidden="true"></i>
@@ -2532,6 +2767,7 @@
                     <option value="tab13" data-i18n="tab_homestay" hidden>Homestay Quotation</option>
                     <option value="tab14" data-i18n="tab_cc_tracker" hidden>Card Commitments</option>
                     <option value="tab15" data-i18n="tab_fuel" hidden>Fuel Assistant</option>
+                    <option value="tab16" data-i18n="tab_tax_relief" hidden>Tax Relief</option>
                 </select>
                 <button type="button" onclick="switchTab('tab1')" id="btnTab1" class="nav-tab is-active" aria-current="page">
                     <i class="fa-solid fa-wallet" aria-hidden="true"></i><span data-i18n="tab_salary">Agihan Gaji</span>
@@ -2577,6 +2813,9 @@
                 </button>
                 <button type="button" onclick="switchTab('tab15')" id="btnTab15" class="nav-tab" hidden>
                     <i class="fa-solid fa-gas-pump" aria-hidden="true"></i><span data-i18n="tab_fuel">Fuel Assistant</span>
+                </button>
+                <button type="button" onclick="switchTab('tab16')" id="btnTab16" class="nav-tab" hidden>
+                    <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i><span data-i18n="tab_tax_relief">Tax Relief</span>
                 </button>
             </div>
         </nav>
@@ -4492,6 +4731,100 @@
             </div>
         </div>
 
+        <div id="tab16" class="tab-content hidden">
+            <!-- Tax Relief: the Malaysia tax relief calculator from tax-relief.html. .trc stands in for its <body>;
+                 every id carries a tr- prefix so none can collide with the rest of the app. -->
+            <div class="trc" id="tr-app">
+                <header class="top">
+                    <div class="trow">
+                        <div>
+                            <div class="tl"><label class="ya" for="tr-ya">Year of Assessment <select id="tr-ya"></select></label></div>
+                            <h2 class="ttl">Malaysia tax relief calculator</h2>
+                            <p id="tr-yanote">Income earned 1 January to 31 December 2026, filed with LHDN in 2027. For resident individuals.</p>
+                        </div>
+                        <div class="acts" role="group" aria-label="Report actions">
+                            <button class="ib pri" id="tr-copy" type="button" aria-label="Copy summary as text" data-hint="Copy summary as text"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                            <button class="ib" id="tr-img" type="button" aria-label="Copy report as image" data-hint="Copy report as image"><i class="fa-regular fa-image" aria-hidden="true"></i></button>
+                            <button class="ib" id="tr-csv" type="button" aria-label="Export CSV" data-hint="Export CSV"><i class="fa-solid fa-file-csv" aria-hidden="true"></i></button>
+                            <button class="ib" id="tr-prt" type="button" aria-label="Print summary" data-hint="Print summary"><i class="fa-solid fa-print" aria-hidden="true"></i></button>
+                            <span class="sep" aria-hidden="true"></span>
+                            <button class="ib warn" id="tr-reset" type="button" aria-label="Reset all inputs" data-hint="Reset all inputs"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <div class="prog"><span id="tr-ptext">0 of 9 sections reviewed</span><div class="pbar"><i id="tr-pbar"></i></div></div>
+                </header>
+
+                <div class="main">
+                    <div class="side">
+                        <section class="card" id="tr-sum" aria-live="polite">
+                            <p class="lab"><span id="tr-sumh">Your YA 2026 estimate</span><span class="tag" id="tr-stag">Official rates</span></p>
+                            <p class="blab" id="tr-blab">Enter your income to start</p>
+                            <div class="big n" id="tr-big">RM 0.00</div>
+                            <p class="eq" id="tr-eq"></p>
+                            <div class="split" id="tr-split" aria-hidden="true"></div>
+                            <div class="key"><span><i class="s-rel"></i>Sheltered by reliefs</span><span><i class="s-ch"></i>Chargeable, kept</span><span><i class="s-tx"></i>Tax</span></div>
+                            <dl class="led" id="tr-led"></dl>
+                            <div class="stats" id="tr-stats"></div>
+                            <a class="seec" href="#tr-charts">See your tax in charts</a>
+                        </section>
+
+                        <section class="card" id="tr-detail">
+                            <h2>How the tax is worked out</h2>
+                            <p class="hint" id="tr-bnote"></p>
+                            <div id="tr-brk"></div>
+                            <h3>Relief used against what you qualify for</h3>
+                            <p class="hint" id="tr-rnote"></p>
+                            <div id="tr-rus"></div>
+                            <p class="disc">Estimate only, not an LHDN assessment. Your actual tax depends on LHDN rules, your EA form, receipts and the conditions attached to each relief. <a href="#tr-refs">Official references</a>.</p>
+                        </section>
+                    </div>
+
+                    <form id="tr-form" novalidate></form>
+                </div>
+
+                <section class="chb" id="tr-charts">
+                    <h2>Your tax in charts</h2>
+                    <p class="hint">Every chart is drawn from your inputs and redraws as you type. Hover, tap or tab to a bar or the line for exact figures.</p>
+                    <div class="cg">
+                        <figure class="cc"><figcaption><h3>From income to chargeable income</h3><p id="tr-c1s"></p></figcaption><div id="tr-wf1"></div></figure>
+                        <figure class="cc"><figcaption><h3>From income tax to what you owe</h3><p id="tr-c2s"></p></figcaption><div id="tr-wf2"></div></figure>
+                        <figure class="cc"><figcaption><h3>Your tax at other income levels</h3><p id="tr-c3s"></p></figcaption><div class="cfig"><svg id="tr-csvg" role="img" aria-label="Line chart of net income tax against annual income"></svg></div></figure>
+                        <figure class="cc"><figcaption><h3>Relief claimed by category</h3><p id="tr-c4s"></p></figcaption><div class="ckey"><span><i style="background:var(--c-ch)"></i>Claimed</span><span><i class="k-tr"></i>Available to you</span></div><div id="tr-relc"></div></figure>
+                    </div>
+                    <details class="tbl"><summary>Show the chart data as a table</summary><div class="scroll" id="tr-ctab"></div></details>
+                </section>
+
+                <section class="setb" id="tr-settings">
+                    <details id="tr-cfgd">
+                        <summary><h2>Rates and relief limits</h2><span>Every band, rebate and limit is editable for future assessment years. Edits are saved in this browser only.</span></summary>
+                        <div id="tr-cfg"></div>
+                    </details>
+                </section>
+
+                <section class="refs" id="tr-refs">
+                    <div>
+                        <h2>Official LHDN references</h2>
+                        <ul>
+                            <li><a href="https://www.hasil.gov.my/individu/kadar-cukai" target="_blank" rel="noopener">LHDN (HASiL): resident individual tax rates</a></li>
+                            <li><a href="https://www.hasil.gov.my/individu/kitaran-cukai-individu/lapor-pendapatan/" target="_blank" rel="noopener">LHDN: reporting income, tax reliefs, rebates and approved gifts</a></li>
+                            <li><a href="https://mytax.hasil.gov.my" target="_blank" rel="noopener">MyTax portal: e-Filing (Form BE for employees, Form B for business income)</a></li>
+                            <li><a href="https://belanjawan.mof.gov.my/pdf/belanjawan2026/ucapan/ub26.pdf" target="_blank" rel="noopener">Budget 2026 speech and annexes (Ministry of Finance): YA 2026 relief changes</a></li>
+                            <li>HASiL Contact Centre: 03-8911 1000 (from abroad +603-8911 1000)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2>Disclaimer</h2>
+                        <p>Results are estimates and are subject to LHDN rules and your own eligibility. This calculator is not affiliated with LHDN. It covers common reliefs for resident individuals and does not handle business losses, foreign income, tax-exempt allowances or special cases.</p>
+                        <p>Claim only what you actually spent in the assessment year and can prove. Keep receipts, e-invoices and statements for seven years, since LHDN may audit any claim. LHDN's assessment is final.</p>
+                    </div>
+                </section>
+
+                <div id="tr-mbar" aria-hidden="true"><span id="tr-mlab">Enter your income to start</span><span class="n" id="tr-mval">RM 0.00</span></div>
+                <div id="tr-toast" role="status" hidden></div>
+                <div id="tr-tip" role="tooltip" hidden></div>
+            </div>
+        </div>
+
         <dialog id="ccConfirmDialog" class="admin-dialog" aria-labelledby="ccConfirmTitle" aria-describedby="ccConfirmMessage">
             <form id="ccConfirmForm" class="glass-card shadow-soft">
                 <div class="flex items-center gap-3 mb-6">
@@ -4615,7 +4948,7 @@
         // and like every other module the public sees one once the admin ticks it. The page is static, so
         // an unticked module is only kept out of the public UI; its markup still ships to every browser.
         // Do not rely on it to protect real secrets.
-        const ADMIN_TAB_IDS = ['tab4', 'tab7', 'tab8', 'tab9', 'tab10', 'tab11', 'tab12', 'tab13', 'tab14', 'tab15'];
+        const ADMIN_TAB_IDS = ['tab4', 'tab7', 'tab8', 'tab9', 'tab10', 'tab11', 'tab12', 'tab13', 'tab14', 'tab15', 'tab16'];
         // Only a salted PBKDF2-SHA-256 hash of the passcode ships with the page. The many rounds make
         // each guess slow to test, but a short passcode can still be found by trying common ones.
         const ADMIN_PASSCODE = {
@@ -5373,6 +5706,7 @@
                 hs_quote_issued: "Tarikh sebut harga: {date}",
                 tab_cc_tracker: "Komitmen Kad",
                 tab_fuel: "Pembantu Minyak",
+                tab_tax_relief: "Pelepasan Cukai",
                 cc_form_add: "Tambah pembelian",
                 cc_form_edit: "Kemas kini pembelian",
                 cc_name: "Item",
@@ -6223,6 +6557,7 @@
                 hs_quote_issued: "Quoted on {date}",
                 tab_cc_tracker: "Card Commitments",
                 tab_fuel: "Fuel Assistant",
+                tab_tax_relief: "Tax Relief",
                 cc_form_add: "Add purchase",
                 cc_form_edit: "Edit purchase",
                 cc_name: "Item",
@@ -14183,6 +14518,620 @@ $('dash').addEventListener('blur', () => render());
 $('dashto').addEventListener('change', () => { S.dashTo = $('dashto').value === 'reserve' ? 'reserve' : 'empty'; save(); render(); });
 $('conssrc').addEventListener('change', () => { S.consSrc = $('conssrc').value === 'manual' ? 'manual' : 'dash'; save(); render(); });
 render();
+})();
+    </script>
+    <script>
+// Tax Relief tab: the Malaysia tax relief calculator from tax-relief.html. It runs inside a function so its names
+// (compute, update, toast ...) stay out of the app's global scope, and every lookup goes through the module's own
+// root, so its ids (all prefixed tr-) and data attributes cannot pick up anything elsewhere in the app.
+// Colours follow the app's light and dark theme through CSS variables, so a theme switch needs no redraw.
+(() => {
+'use strict';
+const ROOT=document.getElementById('tr-app');
+if(!ROOT)return;
+const $=s=>ROOT.querySelector(s);
+const $$=s=>[...ROOT.querySelectorAll(s)];
+const nf=new Intl.NumberFormat('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const nf0=new Intl.NumberFormat('en-MY',{maximumFractionDigits:0});
+const RM=n=>(n<0?'− ':'')+'RM '+nf.format(Math.abs(Math.round((n||0)*100)/100));
+const RM0=n=>'RM '+nf0.format(Math.round(n||0));
+const num=v=>{const n=parseFloat(v);return Number.isFinite(n)&&n>0?n:0};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KS='mtrc-state-v1',KY='mtrc-years-v1';
+
+/* ---------- Configurable rates and limits ---------- */
+const L26={self:9000,okuSelf:7000,spouse:4000,okuSpouse:6000,childU18:2000,childPreU:2000,childHigher:8000,childOku:8000,childOkuHigher:8000,epf:4000,life:3000,prs:3000,eduMedIns:4000,socso:350,medSelf:10000,medVaccine:1000,medDental:1000,medExam:1000,medLearning:10000,medParents:8000,medParentsExam:1000,disEquip:6000,eduFees:7000,eduUpskill:2000,lifestyle:2500,sports:1000,tourism:1000,ev:2500,childcare:3000,childcareAge:12,breastfeed:1000,sspn:8000,house500:7000,house750:5000,donPct:10,epfRate:11,socsoRate:0.5,socsoCeil:6000};
+const PRESETS={
+ '2026':{name:'YA 2026',year:2026,status:'Official',nonRes:30,reb:{max:35000,self:400,spouse:400},
+  brackets:[[5000,0],[20000,1],[35000,3],[50000,6],[70000,11],[100000,19],[400000,25],[600000,26],[2000000,28],[null,30]],
+  L:L26,note:'Resident rates as published by LHDN (unchanged since YA 2023). Relief limits follow LHDN’s YA 2026 list (updated 1 December 2026), including the new RM1,000 domestic tourism relief.'},
+ '2027':{name:'YA 2027',year:2027,status:'Proposed',nonRes:30,reb:{max:35000,self:400,spouse:400},
+  brackets:[[5000,0],[20000,1],[35000,3],[50000,6],[70000,11],[100000,18],[150000,24],[400000,25],[600000,26],[2000000,28],[null,30]],
+  L:Object.assign({},L26,{self:12000}),note:'Budget 2027 proposals, not yet law: individual relief RM12,000, 18% on RM70,001–100,000 and 24% on RM100,001–150,000. Other limits are carried over from YA 2026 until LHDN publishes the YA 2027 list.'}
+};
+const LM=[['self','Individual'],['okuSelf','Disabled individual'],['spouse','Spouse or alimony'],['okuSpouse','Disabled spouse'],['childU18','Child under 18'],['childPreU','Child 18+, pre-university'],['childHigher','Child 18+, diploma or higher'],['childOku','Disabled child'],['childOkuHigher','Disabled child in higher education (extra)'],['epf','EPF'],['life','Life insurance, takaful, voluntary EPF'],['prs','PRS and deferred annuity'],['eduMedIns','Education and medical insurance'],['socso','SOCSO'],['medSelf','Medical: self, spouse, child'],['medVaccine','Vaccination (within medical)'],['medDental','Dental (within medical)'],['medExam','Check-up, mental health (within medical)'],['medLearning','Child learning disability (within medical)'],['medParents','Medical: parents'],['medParentsExam','Parents check-up (within parents)'],['disEquip','Disability equipment'],['eduFees','Education fees'],['eduUpskill','Upskilling courses (within education)'],['lifestyle','Lifestyle'],['sports','Sports'],['tourism','Domestic tourism (0 = not offered)'],['ev','EV charging, CCTV, composting'],['childcare','Childcare fees'],['childcareAge','Childcare: oldest child age'],['breastfeed','Breastfeeding equipment'],['sspn','SSPN net savings'],['house500','Home loan interest, up to RM500k'],['house750','Home loan interest, RM500k–750k'],['donPct','Approved gifts cap, % of income'],['epfRate','EPF employee rate % (for the estimate)'],['socsoRate','SOCSO employee rate % (for the estimate)'],['socsoCeil','SOCSO wage ceiling, RM a month']];
+let years=clone(PRESETS);
+{const sv=store.get(KY);if(sv&&typeof sv==='object')for(const k in sv){if(sv[k]&&sv[k].brackets&&sv[k].L){sv[k].L=Object.assign({},(PRESETS[k]||PRESETS['2026']).L,sv[k].L);years[k]=sv[k]}}}
+const saveYears=()=>{const o={};for(const k in years)if(years[k].edited||years[k].custom)o[k]=years[k];store.set(KY,o)};
+
+/* ---------- Relief definitions and rules ---------- */
+const SECS=[['personal','Personal and income'],['family','Family and dependants'],['rfam','Individual and family reliefs'],['rins','EPF, insurance and retirement'],['rmed','Medical and disability'],['redu','Education, lifestyle and sports'],['rkid','Childcare, breastfeeding and SSPN'],['roth','Home, tourism and other reliefs'],['reb','Zakat, rebates and donations']];
+const RD=[
+ {id:'self',sec:'rfam',cap:'self',auto:1,name:'Individual and dependent relatives',hint:'Given automatically to every resident individual.'},
+ {id:'okuSelf',sec:'rfam',cap:'okuSelf',auto:1,name:'Disabled individual (additional)',hint:'Turned on by the OKU tick under Personal and income.'},
+ {id:'spouse',sec:'rfam',cap:'spouse',auto:1,name:'Spouse or alimony',hint:'For a spouse with no income or who is jointly assessed, or alimony paid to a former wife (enter it under Family).'},
+ {id:'okuSpouse',sec:'rfam',cap:'okuSpouse',auto:1,name:'Disabled spouse (additional)',hint:'For a spouse registered as OKU, on top of spouse relief.'},
+ {id:'child',sec:'rfam',auto:1,name:'Child relief',hint:'Worked out per child from the details under Family. Unmarried children only; one parent claims, or each claims 50%.'},
+ {id:'epf',sec:'rins',cap:'epf',auto:1,name:'EPF (KWSP) contributions',hint:'Taken from the EPF amount under Personal and income, which is estimated from your salary unless you type your own figure.'},
+ {id:'life',sec:'rins',cap:'life',name:'Life insurance, family takaful and voluntary EPF',f:[['life','Premiums for self, spouse or child, and voluntary EPF top-ups']],hint:'Together with EPF this gives up to <span data-capsum="epf,life"></span>.'},
+ {id:'prs',sec:'rins',cap:'prs',name:'Private Retirement Scheme and deferred annuity',f:[['prs','Contributions and premiums paid']]},
+ {id:'eduMedIns',sec:'rins',cap:'eduMedIns',name:'Education and medical insurance',f:[['eduMedIns','Premiums for self, spouse or child']]},
+ {id:'socso',sec:'rins',cap:'socso',name:'SOCSO (PERKESO) contributions',f:[['socso','Employee share deducted from salary']],hint:'Estimated from your monthly wages until you type the figure from your EA form.'},
+ {id:'medSelf',sec:'rmed',cap:'medSelf',name:'Medical: self, spouse and child',f:[['medSerious','Serious disease and fertility treatment'],['medVaccine','Vaccination (NPRA-registered)','medVaccine'],['medDental','Dental examination and treatment','medDental'],['medExam','Full check-up, disease screening, self-test device, mental health','medExam'],['medLearning','Learning disability assessment and early intervention (child aged 18 or below)','medLearning']],hint:'One combined limit; the items marked “up to” have their own smaller limits inside it.'},
+ {id:'medParents',sec:'rmed',cap:'medParents',name:'Medical: parents and grandparents',f:[['medParents','Treatment, dental, special needs and carer fees'],['medParentsExam','Full medical check-up, including vaccination','medParentsExam']]},
+ {id:'disEquip',sec:'rmed',cap:'disEquip',name:'Supporting equipment for a disabled person',f:[['disEquip','Equipment for disabled self, spouse, child or parent']]},
+ {id:'eduFees',sec:'redu',cap:'eduFees',name:'Education fees (self)',f:[['eduFees','Recognised tertiary course (law, accounting, Islamic finance, technical, vocational, scientific) or any Masters / PhD'],['eduUpskill','Upskilling and self-enhancement courses','eduUpskill']]},
+ {id:'lifestyle',sec:'redu',cap:'lifestyle',name:'Lifestyle',f:[['lsRead','Books, journals, magazines, newspapers'],['lsDevice','Personal computer, smartphone or tablet'],['lsNet','Internet subscription in your name'],['lsCourse','Skills or self-enhancement course fees']],hint:'For self, spouse or child, not for business use. One shared limit.'},
+ {id:'sports',sec:'redu',cap:'sports',name:'Sports',f:[['sports','Equipment, facility rental or entry, competition fees, gym or training']],hint:'Separate from lifestyle. Any amount over the limit cannot move to lifestyle.'},
+ {id:'childcare',sec:'rkid',cap:'childcare',name:'Childcare, kindergarten and care centre fees',f:[['childcare','Fees paid to registered centres']],hint:'Claimed by one parent only.'},
+ {id:'breastfeed',sec:'rkid',cap:'breastfeed',name:'Breastfeeding equipment',f:[['breastfeed','Equipment bought for own use']],hint:'Female taxpayers with a child aged 2 or below; once every two assessment years.'},
+ {id:'sspn',sec:'rkid',cap:'sspn',name:'SSPN net savings',f:[['sspnIn','Deposits this year'],['sspnOut','Withdrawals this year (deducted)']],hint:'Deposits minus withdrawals in the same year.'},
+ {id:'tourism',sec:'roth',cap:'tourism',name:'Domestic tourism',f:[['tourism','Entrance to tourist attractions, arts and cultural programmes']],hint:'Keep tickets and receipts.'},
+ {id:'ev',sec:'roth',cap:'ev',name:'EV charging, composting, food-waste grinder and CCTV',f:[['evCharger','EV charging equipment, installation, rental or subscription'],['evCompost','Household food-waste composting machine'],['evGrinder','Food-waste grinder'],['evCctv','CCTV for your home']],hint:'One shared limit; one purchase of each item.'},
+ {id:'housing',sec:'roth',cap:'house500',name:'First home loan interest',special:'housing',hint:'First residential home, sale and purchase agreement signed 1 January 2025 to 31 December 2027; claimable for three consecutive years.'},
+ {id:'other',sec:'roth',name:'Other eligible relief',special:'other',hint:'For a relief not listed here. It is added as typed, with no limit check, so confirm it with LHDN first.'}
+];
+const g=(S,k)=>num(S.r[k]);
+const no=why=>({max:0,claim:0,why});
+const capd=(S,L,key,lim)=>({max:L[lim],claim:Math.min(g(S,key),L[lim])});
+const sumk=(S,ks)=>ks.reduce((a,k)=>a+g(S,k),0);
+const RULES={
+ self:(S,L)=>({max:L.self,claim:L.self}),
+ okuSelf:(S,L)=>S.oku?{max:L.okuSelf,claim:L.okuSelf}:no('Only for individuals registered as disabled (OKU) with JKM.'),
+ spouse:(S,L,c)=>{
+  if(S.marital==='divorced')return num(S.alimony)?{max:L.spouse,claim:Math.min(num(S.alimony),L.spouse)}:no('Enter alimony paid to a former wife under Family, if any.');
+  if(!c.married)return no('Only for married taxpayers, or alimony paid to a former wife.');
+  if(!c.spElig&&String(S.spInc??'')==='')return no('Enter your spouse’s annual income under Family (0 if none), or choose joint assessment.');
+  if(!c.spElig)return no('Your spouse has income and is assessed separately. Choose joint assessment under Family if it suits you.');
+  return {max:L.spouse,claim:L.spouse}},
+ okuSpouse:(S,L,c)=>!c.married||!S.spOku?no('Only if you are married and your spouse is registered as OKU.'):!c.spElig?no('Needs spouse relief: a spouse with no income, or joint assessment.'):{max:L.okuSpouse,claim:L.okuSpouse},
+ child:(S,L,c)=>{const t=c.kids.reduce((a,k)=>a+k.amt,0);return c.n?{max:t,claim:t,why:t?'':'None of your children qualify yet. Check ages and study status under Family.'}:no('Add children under Family to see child relief.')},
+ epf:(S,L,c)=>({max:L.epf,claim:Math.min(c.epf,L.epf)}),
+ life:(S,L)=>capd(S,L,'life','life'),
+ prs:(S,L)=>capd(S,L,'prs','prs'),
+ eduMedIns:(S,L)=>capd(S,L,'eduMedIns','eduMedIns'),
+ socso:(S,L,c)=>({max:L.socso,claim:Math.min(c.socso,L.socso)}),
+ medSelf:(S,L,c)=>{const t=g(S,'medSerious')+Math.min(g(S,'medVaccine'),L.medVaccine)+Math.min(g(S,'medDental'),L.medDental)+Math.min(g(S,'medExam'),L.medExam)+(c.le18?Math.min(g(S,'medLearning'),L.medLearning):0);return {max:L.medSelf,claim:Math.min(t,L.medSelf)}},
+ medParents:(S,L)=>({max:L.medParents,claim:Math.min(g(S,'medParents')+Math.min(g(S,'medParentsExam'),L.medParentsExam),L.medParents)}),
+ disEquip:(S,L,c)=>c.anyOku?capd(S,L,'disEquip','disEquip'):no('Only when you, your spouse, a child or a parent is registered as OKU. Tick it under Personal or Family.'),
+ eduFees:(S,L)=>({max:L.eduFees,claim:Math.min(g(S,'eduFees')+Math.min(g(S,'eduUpskill'),L.eduUpskill),L.eduFees)}),
+ lifestyle:(S,L)=>({max:L.lifestyle,claim:Math.min(sumk(S,['lsRead','lsDevice','lsNet','lsCourse']),L.lifestyle)}),
+ sports:(S,L)=>capd(S,L,'sports','sports'),
+ childcare:(S,L,c)=>c.le12?capd(S,L,'childcare','childcare'):no(`Needs a child aged ${L.childcareAge} or below. Add children and ages under Family.`),
+ breastfeed:(S,L,c)=>S.gender==='f'&&c.le2?capd(S,L,'breastfeed','breastfeed'):no('For female taxpayers with a child aged 2 or below. Set gender under Personal and add the child under Family.'),
+ sspn:(S,L,c)=>c.n?{max:L.sspn,claim:Math.min(Math.max(0,g(S,'sspnIn')-g(S,'sspnOut')),L.sspn)}:no('For deposits into your child’s SSPN account. Add children under Family.'),
+ tourism:(S,L)=>L.tourism>0?capd(S,L,'tourism','tourism'):no('Not offered for this assessment year.'),
+ ev:(S,L)=>({max:L.ev,claim:Math.min(sumk(S,['evCharger','evCompost','evGrinder','evCctv']),L.ev)}),
+ housing:(S,L)=>{const b=S.r.hBand;const lim=b==='a'?L.house500:b==='b'?L.house750:0;return lim?{max:lim,claim:Math.min(g(S,'hInt'),lim)}:no('Choose the property price band if you bought your first home within the qualifying window.')},
+ other:(S)=>({max:g(S,'otherAmt'),claim:g(S,'otherAmt')})
+};
+function rawOf(d,S,c){if(d.id==='socso')return c.socso;if(d.id==='sspn')return g(S,'sspnIn')-g(S,'sspnOut');if(d.id==='housing')return g(S,'hInt');return (d.f||[]).reduce((a,f)=>a+g(S,f[0]),0)}
+
+/* ---------- Tax engine ---------- */
+function prog(ch,br){let t=0,lo=0;const rows=[];for(const [up,rate] of br){const hi=up==null?Infinity:up;const amt=Math.max(0,Math.min(ch,hi)-lo);const tax=amt*rate/100;t+=tax;rows.push({lo,hi,rate,amt,tax});if(hi===Infinity)break;lo=hi}return {t:Math.round(t*100)/100,rows}}
+function ctx(S,L){
+ const married=S.marital==='married',joint=married&&S.assess==='joint';
+ const kids=S.kids.map(k=>{const a=parseFloat(k.age);const age=Number.isFinite(a)&&a>=0?a:null;let amt=0,why='';
+  if(age===null)why='Enter the child’s age';
+  else if(k.oku){const hi=age>=18&&k.edu==='higher';amt=L.childOku+(hi?L.childOkuHigher:0);why=hi?'Disabled, in higher education':'Disabled child'}
+  else if(age<18){amt=L.childU18;why='Under 18'}
+  else if(k.edu==='preu'){amt=L.childPreU;why='18 or over, pre-university'}
+  else if(k.edu==='higher'){amt=L.childHigher;why='18 or over, diploma or higher'}
+  else why='18 or over and not in full-time study: no relief';
+  const sh=k.share==='50'?.5:1;return {age,amt:amt*sh,why:why+(sh<1&&amt?', 50% share':'')}});
+ const ages=kids.map(k=>k.age).filter(a=>a!==null);
+ return {res:S.res!=='no',married,joint,spElig:married&&(joint||(String(S.spInc??'')!==''&&num(S.spInc)===0)),kids,n:kids.length,le12:ages.some(a=>a<=L.childcareAge),le2:ages.some(a=>a<=2),le18:ages.some(a=>a<=18),anyOku:!!(S.oku||(married&&S.spOku)||S.parOku||S.kids.some(k=>k.oku))};
+}
+function compute(S){
+ const Y=years[S.ya]||years['2026'],L=Y.L,c=ctx(S,L);
+ const months=S.months===''||S.months==null?12:Math.min(12,Math.max(0,parseFloat(S.months)||0));
+ const salary=Math.round((num(S.monthly)*months+num(S.bonus))*100)/100;
+ const empInc=S.man.annual?num(S.annual):salary;
+ const emp=S.emp==='employee',wageM=num(S.monthly)||(S.man.annual?num(S.annual)/12:0);
+ const epfEst=emp?Math.round(empInc*(L.epfRate||0))/100:0;
+ const socsoEst=emp?Math.round(Math.min(wageM,L.socsoCeil||0)*months*(L.socsoRate||0))/100:0;
+ c.epf=S.man.epf?num(S.epf):epfEst;c.socso=S.man.socso?num(S.r.socso):socsoEst;
+ const other=num(S.other),spAdd=c.joint?num(S.spInc):0;
+ const agg=empInc+other+spAdd;
+ const don=Math.min(num(S.don),agg*L.donPct/100);
+ const tot=Math.max(0,agg-don);
+ const R={};let mx=0,cl=0;
+ for(const d of RD){const r=c.res?RULES[d.id](S,L,c):no('Non-residents cannot claim personal reliefs.');r.max=r.max||0;r.claim=r.claim||0;R[d.id]=r;mx+=r.max;cl+=r.claim}
+ const ch=Math.floor(Math.max(0,tot-cl));
+ const P=c.res?prog(ch,Y.brackets):{t:Math.round(ch*Y.nonRes)/100,rows:[]};
+ let left=P.t;const take=v=>{const x=Math.min(v,left);left-=x;return x};
+ const rbOK=c.res&&ch<=Y.reb.max;
+ const rSelf=rbOK?take(Y.reb.self):0,rSp=rbOK&&c.joint?take(Y.reb.spouse):0,rZ=take(num(S.zakat)),rL=take(num(S.levy));
+ const net=Math.round(left*100)/100,paid=num(S.pcb)+num(S.cp500),bal=Math.round((net-paid)*100)/100;
+ const netAt=x=>{if(!c.res)return x*Y.nonRes/100;const t=prog(x,Y.brackets).t;const rb=x<=Y.reb.max?Y.reb.self+(c.joint?Y.reb.spouse:0):0;return Math.max(0,t-rb)};
+ const save1k=Math.max(0,netAt(ch)-netAt(Math.max(0,ch-1000)));
+ const band=P.rows.find(r=>ch>r.lo&&ch<=r.hi)||P.rows[0];
+ return {Y,L,c,salary,empInc,epfEst,socsoEst,other,spAdd,agg,don,tot,R,mx,cl,ch,P,tax:P.t,rSelf,rSp,rZ,rL,reb:P.t-net,net,paid,bal,save1k,marg:c.res?(band?band.rate:0):Y.nonRes,eff:tot?net/tot*100:0};
+}
+
+/* ---------- State ---------- */
+const BLANK=()=>({ya:'2026',res:'yes',emp:'employee',gender:'',oku:false,monthly:'',months:'12',bonus:'',annual:'',other:'',epf:'',pcb:'',cp500:'',zakat:'',levy:'',don:'',marital:'single',assess:'separate',spInc:'',spOku:false,parOku:false,alimony:'',kids:[],r:{hBand:''},man:{annual:false,epf:false,socso:false},done:{},open:['personal']});
+let S=null,O=null;
+const getK=k=>k.startsWith('r.')?S.r[k.slice(2)]:S[k];
+const setK=(k,v)=>{if(k.startsWith('r.'))S.r[k.slice(2)]=v;else S[k]=v};
+let st;const save=()=>{clearTimeout(st);st=setTimeout(()=>store.set(KS,S),250)};
+
+/* ---------- Form building ---------- */
+const fid=k=>'tr-f-'+k.replace(/\./g,'-');
+const W=w=>w?` data-when="${w}"`:'';
+const fN=(k,lab,hint='',o={})=>`<label class="fld" for="${fid(k)}"${W(o.when)}><span class="fl">${lab}</span><span class="in">${o.plain?'':'<i>RM</i>'}<input id="${fid(k)}" data-k="${k}" type="number" inputmode="decimal" min="0" step="${o.step||'0.01'}"${o.max?` max="${o.max}"`:''} placeholder="${o.ph||'0.00'}"></span>${o.cap?`<small>Up to <span data-cap="${o.cap}"></span></small>`:''}${hint?`<small>${hint}</small>`:''}${o.auto?`<small class="am" id="tr-am-${o.auto}"></small>`:''}</label>`;
+const fS=(k,lab,opts,hint='',o={})=>`<label class="fld" for="${fid(k)}"${W(o.when)}><span class="fl">${lab}</span><select class="s" id="${fid(k)}" data-k="${k}">${opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>${hint?`<small>${hint}</small>`:''}</label>`;
+const fC=(k,lab,o={})=>`<label class="chk"${W(o.when)}><input type="checkbox" id="${fid(k)}" data-k="${k}"><span>${lab}</span></label>`;
+const fT=(k,lab,ph)=>`<label class="fld" for="${fid(k)}"><span class="fl">${lab}</span><span class="in"><input id="${fid(k)}" data-k="${k}" type="text" maxlength="80" placeholder="${ph}"></span></label>`;
+const spent='<p class="hint">Enter what you actually paid in <span data-yr>2026</span>. Each claim is capped at its limit automatically.</p>';
+const BODY={
+ personal:()=>`<div class="grid">
+  ${fS('res','Tax residency',[['yes','Resident (182 days or more in Malaysia)'],['no','Non-resident']])}
+  ${fS('emp','Employment status',[['employee','Employee (salaried)'],['self','Self-employed or business'],['pension','Pensioner'],['none','Not employed, other income only']])}
+  ${fS('gender','Gender',[['','Prefer not to say'],['f','Female'],['m','Male']],'Only used for the breastfeeding equipment relief.')}
+  ${fC('oku','I am registered as disabled (OKU) with JKM')}</div>
+  <h3>Income</h3><div class="grid">
+  ${fN('monthly','Monthly salary (gross)','Before EPF, SOCSO and PCB deductions.')}
+  ${fN('months','Months worked this year','',{plain:1,step:'1',max:'12',ph:'12'})}
+  ${fN('bonus','Annual bonus')}
+  ${fN('annual','Annual gross employment income','',{auto:'annual'})}
+  ${fN('other','Other taxable income','Rental, freelance, commission or business income.')}</div>
+  <h3>Already deducted or paid</h3><div class="grid">
+  ${fN('epf','EPF employee contribution (year)','',{auto:'epf'})}
+  ${fN('pcb','PCB / MTD deducted (year)','Total from your EA form or payslips.')}
+  ${fN('cp500','CP500 instalments paid','For business or other non-salary income.',{when:'notemp'})}</div>`,
+ family:()=>`<div class="grid">
+  ${fS('marital','Marital status',[['single','Single'],['married','Married'],['divorced','Divorced or widowed']])}
+  ${fS('assess','Assessment type',[['separate','Separate assessment'],['joint','Joint assessment (incomes combined)']],'Joint assessment adds your spouse’s income to yours.',{when:'married'})}
+  ${fN('spInc','Spouse’s annual income','Enter 0 if your spouse has no income.',{when:'married'})}
+  ${fN('alimony','Alimony paid to former wife','Needs a formal agreement or court order.',{when:'divorced'})}
+  ${fC('spOku','My spouse is registered as disabled (OKU)',{when:'married'})}
+  ${fC('parOku','A parent is registered as disabled (OKU)')}</div>
+  <h3>Children</h3>
+  <div class="kh">Number of children <button type="button" class="step" data-act="kid-" aria-label="Remove a child">−</button><b id="tr-kn">0</b><button type="button" class="step" data-act="kid+" aria-label="Add a child">+</button></div>
+  <div id="tr-kids"></div>`,
+ reb:()=>`<div class="grid">
+  ${fN('zakat','Zakat, fitrah or Islamic religious dues','Rebate: cuts tax ringgit for ringgit, never below zero.')}
+  ${fN('levy','Departure levy for umrah or pilgrimage','Rebate, limited to two trips in a lifetime.')}
+  ${fN('don','Gifts to approved institutions','Deducted from income, capped at a share of aggregate income.')}</div>`
+};
+function rcard(d){
+ let f='';
+ if(d.special==='housing')f=fS('r.hBand','Property price',[['','Not applicable'],['a','RM500,000 and below'],['b','RM500,001 to RM750,000']])+fN('r.hInt','Loan interest paid this year');
+ else if(d.special==='other')f=fT('r.otherLabel','Relief name','e.g. a relief LHDN confirmed for you')+fN('r.otherAmt','Amount claimed');
+ else if(d.f)f=d.f.map(([k,lab,cap])=>fN('r.'+k,lab,'',{cap,auto:k==='socso'?'socso':''})).join('');
+ return `<div class="rc" id="tr-rc-${d.id}"><div class="rh"><b>${d.name}${d.auto?'<span class="auto">Automatic</span>':''}</b><span class="cap" id="tr-cap-${d.id}"></span></div>${d.hint?`<p class="hint">${d.hint}</p>`:''}${f?`<div class="grid">${f}</div>`:''}<div class="mt"><i id="tr-mt-${d.id}"></i></div><div class="rm"><span id="tr-cl-${d.id}"></span><span id="tr-hr-${d.id}"></span></div><p class="why" id="tr-why-${d.id}" hidden></p></div>`;
+}
+function buildForm(){
+ $('#tr-form').innerHTML=SECS.map(([id,t])=>{
+  const rel=RD.filter(d=>d.sec===id);
+  const body=(BODY[id]?BODY[id]():'')+(rel.length?(id==='rfam'?'<p class="hint">These follow from your answers in Personal and Family; there is nothing to type here.</p>':spent)+rel.map(rcard).join(''):'');
+  return `<section class="sec" data-sec="${id}"><button type="button" class="sh" data-act="tog" aria-expanded="false"><span class="prg"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" style="stroke-dashoffset:100.53"/></svg><em>0%</em></span><span class="st"><b>${t}</b><small class="ss"></small></span><span class="chev"></span></button><div class="sb">${body}<div class="sf"><button type="button" class="done" data-act="done">Mark reviewed and continue</button></div></div></section>`}).join('');
+}
+function renderKids(){
+ $('#tr-kn').textContent=S.kids.length;
+ $('#tr-kids').innerHTML=S.kids.length?S.kids.map((k,i)=>`<div class="kid" data-i="${i}">
+  <label class="fld"><span class="fl">Child ${i+1} age</span><span class="in"><input type="number" inputmode="numeric" min="0" max="40" step="1" data-c="age" value="${esc(k.age)}" placeholder="Age" aria-label="Child ${i+1} age"></span></label>
+  <label class="fld edu"><span class="fl">Study status (if 18 or over)</span><select class="s" data-c="edu">${[['none','Not in full-time study'],['preu','Matriculation, A-Level or pre-university'],['higher','Diploma or higher in Malaysia, degree or higher abroad']].map(([v,t])=>`<option value="${v}"${k.edu===v?' selected':''}>${t}</option>`).join('')}</select></label>
+  <label class="fld"><span class="fl">Your share</span><select class="s" data-c="share"><option value="100"${k.share!=='50'?' selected':''}>100%, I claim</option><option value="50"${k.share==='50'?' selected':''}>50%, shared</option></select></label>
+  <label class="chk"><input type="checkbox" data-c="oku"${k.oku?' checked':''}><span>Registered as disabled (OKU)</span></label>
+  <button type="button" class="x" data-act="rmkid">Remove</button>
+  <p class="kamt" id="tr-ka-${i}"></p></div>`).join(''):'<p class="hint">No children added. Use + to add each child you claim for.</p>';
+}
+function fillForm(){
+ $$('#tr-form [data-k]').forEach(i=>{const v=getK(i.dataset.k);if(i.type==='checkbox')i.checked=!!v;else i.value=v??''});
+ renderKids();applyOpen();
+}
+function applyOpen(){$$('.sec').forEach(s=>{const o=S.open.includes(s.dataset.sec);s.classList.toggle('open',o);s.querySelector('.sh').setAttribute('aria-expanded',o)})}
+
+/* ---------- Rendering ---------- */
+function secSum(id,o){
+ const R=o.R,sc=RD.filter(d=>d.sec===id);
+ if(id==='personal')return `Income ${RM0(o.agg)} · EPF ${RM0(o.c.epf)} · PCB ${RM0(num(S.pcb))}`;
+ if(id==='family')return `${{single:'Single',married:'Married',divorced:'Divorced or widowed'}[S.marital]}${o.c.married?(o.c.joint?', joint':', separate'):''} · ${o.c.n} ${o.c.n===1?'child':'children'}`;
+ if(id==='reb')return `Rebates ${RM0(o.reb)} · gifts ${RM0(o.don)}`;
+ const m=sc.reduce((a,d)=>a+R[d.id].max,0),c=sc.reduce((a,d)=>a+R[d.id].claim,0);
+ return m?`${RM0(c)} claimed of ${RM0(m)} available`:'Nothing you qualify for yet';
+}
+function update(){
+ const o=O=compute(S),Y=o.Y;
+ const rate=v=>(+v).toLocaleString('en-MY',{maximumFractionDigits:2});
+ const AF=[['annual','#tr-f-annual',o.salary,'Worked out as monthly salary × months + bonus, and updates as you type.','Using the annual figure you typed.','Work it out from salary'],
+  ['epf','#tr-f-epf',o.epfEst,S.emp==='employee'?`Estimated at ${rate(o.L.epfRate)}% of employment income. Type the figure on your EA form to replace it.`:'No compulsory EPF for this employment status. Type any voluntary contributions.','Using the figure you typed.','Use the estimate'],
+  ['socso','#tr-f-r-socso',o.socsoEst,S.emp==='employee'?`Estimated at ${rate(o.L.socsoRate)}% of monthly wages up to ${RM0(o.L.socsoCeil)}. Type your EA form figure to replace it.`:'Type any contributions you made.','Using the figure you typed.','Use the estimate']];
+ for(const [k,sel,est,autoTxt,manTxt,lnk] of AF){const i=$(sel),n=$('#tr-am-'+k);if(!i||!n)continue;
+  if(!S.man[k]&&document.activeElement!==i)i.value=est>0?est.toFixed(2):'';
+  n.innerHTML=S.man[k]?`${manTxt} <button type="button" class="lnk" data-act="auto" data-f="${k}">${lnk}</button>`:autoTxt;}
+ $$('[data-capsum]').forEach(el=>el.textContent=RM0(el.dataset.capsum.split(',').reduce((a,k)=>a+(o.L[k]||0),0)));
+ $$('[data-when]').forEach(el=>{const w=el.dataset.when;el.hidden=!(w==='married'?o.c.married:w==='divorced'?S.marital==='divorced':w==='notemp'?S.emp!=='employee':true)});
+ $$('[data-cap]').forEach(el=>el.textContent=RM0(o.L[el.dataset.cap]));
+ $$('[data-yr]').forEach(el=>el.textContent=Y.year);
+ for(const d of RD){
+  const r=o.R[d.id],card=$('#tr-rc-'+d.id);if(!card)continue;
+  const bad=!!r.why&&!r.max,nom=r.max||(d.cap?o.L[d.cap]:0);
+  $('#tr-cap-'+d.id).textContent=d.id==='other'?'No limit check':d.id==='child'?(r.max?`${RM0(r.max)} for ${o.c.n} ${o.c.n===1?'child':'children'}`:''):d.id==='housing'&&!r.max?`Limit ${RM0(o.L.house500)} or ${RM0(o.L.house750)}`:`Limit ${RM0(nom)}`;
+  card.classList.toggle('no',bad);
+  const w=$('#tr-why-'+d.id);w.hidden=!r.why;w.textContent=r.why||'';
+  $('#tr-mt-'+d.id).style.width=(r.max?Math.min(100,r.claim/r.max*100):0)+'%';
+  $('#tr-cl-'+d.id).innerHTML=`Claimed <b class="n">${RM(r.claim)}</b>`;
+  const raw=rawOf(d,S,o.c),hr=$('#tr-hr-'+d.id);let h='',over=false;
+  if(!bad&&r.max&&!d.auto&&d.id!=='other'){if(raw>r.claim+.005){h=`${RM(raw-r.claim)} over the limit, not deductible`;over=true}else h=`${RM(r.max-r.claim)} unused`}
+  hr.textContent=h;hr.className=over?'over':'';
+  card.querySelectorAll('input').forEach(i=>i.disabled=bad&&!d.auto&&d.id!=='housing'&&d.id!=='other');
+  if(d.id==='housing'){const hi=$('#tr-f-r-hInt');if(hi)hi.disabled=!S.r.hBand}
+ }
+ o.c.kids.forEach((k,i)=>{const el=$('#tr-ka-'+i);if(el)el.innerHTML=`Relief: <b class="n">${RM0(k.amt)}</b> · ${esc(k.why)}`});
+ const C=100.53;let dn=0;
+ for(const [id] of SECS){
+  const el=$(`.sec[data-sec="${id}"]`);if(!el)continue;
+  const ins=[...el.querySelectorAll('.sb input[data-k],.sb input[data-c]')].filter(i=>i.type!=='checkbox'&&!i.disabled&&!i.closest('[hidden]'));
+  const f=ins.filter(i=>i.value!=='').length,ok=!!S.done[id];if(ok)dn++;
+  const p=ok?1:ins.length?f/ins.length:0;
+  el.classList.toggle('ok',ok);el.querySelector('.fg').style.strokeDashoffset=C*(1-p);
+  el.querySelector('.prg em').textContent=ok?'✓':ins.length?Math.round(p*100)+'%':'–';
+  el.querySelector('.ss').textContent=secSum(id,o);
+  el.querySelector('.done').textContent=ok?'Reviewed ✓':'Mark reviewed and continue';
+ }
+ $('#tr-ptext').textContent=`${dn} of ${SECS.length} sections reviewed`;$('#tr-pbar').style.width=dn/SECS.length*100+'%';
+ renderDash(o);save();
+}
+// Refund, payable or neither, and the words for it; shared by the dashboard and the report image
+function outcome(o){const refund=o.bal<-.004,pay=o.bal>.004,empty=!o.agg&&!o.paid;return {refund,pay,empty,lab:empty?'Enter your income to start':refund?'Tax refund you get back':pay?'Tax you still need to pay':'Nothing to pay, no refund'}}
+// The ledger from income to the balance: [label, amount, note, is a total]
+function ledgerRows(o){
+ const Y=o.Y,b=o.bal,{refund,pay,lab}=outcome(o);
+ const rows=[[`Annual taxable income`,o.agg,o.spAdd?`Includes spouse’s ${RM0(o.spAdd)} (joint)`:`Employment ${RM0(o.empInc)}${o.other?` + other ${RM0(o.other)}`:''}`]];
+ if(o.don)rows.push(['Less approved gifts',-o.don]);
+ rows.push(['Less relief claimed',-Math.min(o.cl,o.tot),!o.c.res?'Non-resident: no reliefs':o.cl>o.tot?`Your ${RM0(o.cl)} of relief exceeds your income, so only ${RM0(o.tot)} is used`:`Of ${RM0(o.mx)} you qualify for`],['Chargeable income',o.ch,'',1],['Income tax',o.tax,o.c.res?'Charged band by band':`Flat ${Y.nonRes}%`]);
+ if(o.reb)rows.push(['Less rebates',-o.reb,[o.rSelf&&`individual rebate ${RM(o.rSelf)}${o.rSelf<o.Y.reb.self?` (capped at your tax; the unused ${RM(o.Y.reb.self-o.rSelf)} is not paid out)`:''}`,o.rSp&&`spouse ${RM(o.rSp)}`,o.rZ&&`zakat ${RM(o.rZ)}`,o.rL&&`levy ${RM(o.rL)}`].filter(Boolean).join(', ')]);
+ rows.push(['Your tax for the year',o.net,'',1],['Minus tax already deducted (PCB)',-o.paid,S.emp==='employee'?'From your payslips or EA form':'PCB and CP500 instalments'],[lab,Math.abs(b),refund?'Paid into your bank account after you file':pay?'Paid once, when you file':'',1]);
+ return rows;
+}
+function renderDash(o){
+ const Y=o.Y,b=o.bal,{refund,pay,empty,lab}=outcome(o);
+ $('#tr-yanote').textContent=`Income earned 1 January to 31 December ${Y.year}, filed with LHDN in ${Y.year+1}. ${Y.status==='Official'?'Published rates for resident individuals.':Y.status==='Proposed'?'Proposed rates, not yet law.':'Custom rates you entered.'}`;
+ $('#tr-sumh').textContent=`Your ${Y.name} estimate`;
+ const tg=$('#tr-stag');tg.textContent=Y.status==='Official'?'Official rates':Y.status==='Proposed'?'Proposed, not law':'Custom rates';tg.className='tag'+(Y.status==='Official'?'':' p');
+ $('#tr-blab').textContent=lab;const big=$('#tr-big');big.textContent=RM(Math.abs(b));big.className='big n '+(refund?'ref':pay?'pay':'');
+ $('#tr-eq').innerHTML=empty?'Start with your monthly salary.':!o.paid?(pay?`One-time payment when you file in ${Y.year+1}. Add your PCB if any.`:'No tax due.'):`Tax <span class="n">${RM(o.net)}</span> − PCB <span class="n">${RM(o.paid)}</span>`+(refund?' · refunded after you file':pay?' · paid once when you file':'');
+ const T=o.tot||1,rel=Math.min(o.cl,o.tot),tx=Math.min(o.net,o.tot),kept=Math.max(0,o.tot-rel-tx);
+ $('#tr-split').innerHTML=o.tot?`<span class="s-rel" style="width:${rel/T*100}%"></span><span class="s-ch" style="width:${kept/T*100}%"></span><span class="s-tx" style="width:${tx/T*100}%"></span>`:'';
+ $('#tr-led').innerHTML=ledgerRows(o).map(([a,v,s,t])=>`<dt${t?' class="t"':''}>${a}${s?`<small>${s}</small>`:''}</dt><dd class="n${t?' t':''}">${RM(v)}</dd>`).join('');
+ $('#tr-stats').innerHTML=`<div><b class="n">${o.eff.toFixed(2)}%</b><span>Effective rate on total income</span></div><div><b class="n">${o.marg}%</b><span>Your top band</span></div><div><b class="n">${RM0(o.save1k)}</b><span>Tax saved per extra RM1,000 of relief</span></div>`;
+ // brackets
+ if(!o.c.res){$('#tr-bnote').textContent=`Non-residents pay a flat ${Y.nonRes}% on chargeable income, with no reliefs or rebates.`;$('#tr-brk').innerHTML='';}
+ else{
+  const ci=o.P.rows.findIndex(r=>o.ch>r.lo&&o.ch<=r.hi),show=o.P.rows.slice(0,Math.min(o.P.rows.length,Math.max(ci,0)+2));
+  $('#tr-bnote').innerHTML=`Chargeable income of <span class="n">${RM0(o.ch)}</span> is taxed in layers. Only the slice inside each band pays that band’s rate.`;
+  $('#tr-brk').innerHTML=`<div class="br bh"><span>Band (RM)</span><span>Rate</span><span>Filled</span><span>Tax</span></div>`+show.map((r,i)=>{const w=r.hi===Infinity?(r.amt?100:0):r.amt/(r.hi-r.lo)*100;const lb=r.hi===Infinity?`Over ${nf0.format(r.lo)}`:r.lo===0?`First ${nf0.format(r.hi)}`:`${nf0.format(r.lo+1)} – ${nf0.format(r.hi)}`;return `<div class="br${i===ci?' cur':''}"><span class="n">${lb}</span><span class="n">${r.rate}%</span><span class="bar"><i style="width:${w}%"></i></span><span class="n">${RM(r.tax)}</span></div>`}).join('')+`<div class="br t"><span>Total</span><span></span><span></span><span class="n">${RM(o.tax)}</span></div>`;
+ }
+ const us=RD.filter(d=>o.R[d.id].max>0||o.R[d.id].claim>0).sort((a,b2)=>o.R[b2.id].claim-o.R[a.id].claim);
+ const room=RD.filter(d=>!d.auto&&d.id!=='other').reduce((a,d)=>a+Math.max(0,o.R[d.id].max-o.R[d.id].claim),0);
+ $('#tr-rnote').textContent=o.c.res?`Unused room in reliefs you qualify for: ${RM0(room)}. Only spend on things you would buy anyway.`:'';
+ $('#tr-rus').innerHTML=us.map(d=>{const r=o.R[d.id],p=r.max?Math.min(100,r.claim/r.max*100):100;const nm=d.id==='other'?(S.r.otherLabel?esc(S.r.otherLabel):'Other relief')+' (unverified)':d.name;return `<div class="ru"><span>${nm}</span><span class="n">${RM0(r.claim)} / ${RM0(r.max)}</span><span class="bar"><i class="${p>=99.9&&!d.auto?'full':''}" style="width:${p}%"></i></span></div>`}).join('')||'<p class="hint">No reliefs yet.</p>';
+ $('#tr-mlab').textContent=lab;$('#tr-mval').textContent=RM(Math.abs(b));$('#tr-mval').className='n '+(refund?'ref':pay?'pay':'');
+ queueCharts(o);
+}
+
+/* ---------- Settings editor ---------- */
+function fillYA(){$('#tr-ya').innerHTML=Object.keys(years).sort().map(k=>`<option value="${esc(k)}"${k===S.ya?' selected':''}>${esc(years[k].name.replace(/^YA\s*/,''))}${years[k].status==='Proposed'?' (proposed)':years[k].custom?' (custom)':''}</option>`).join('')}
+function renderCfg(){
+ const Y=years[S.ya];let lo=0,cum=0;
+ const br=Y.brackets.map(([up,rate],i)=>{const hi=up==null?Infinity:up;const t=hi===Infinity?null:(hi-lo)*rate/100;const from=lo;cum+=t||0;lo=hi;const last=i===Y.brackets.length-1;return `<tr><td class="n">${nf0.format(from)}</td><td>${last?'<span class="hint">and above</span>':`<input type="number" min="0" step="1" data-b="${i}.0" value="${up}" aria-label="Band ${i+1} upper limit">`}</td><td><input type="number" min="0" max="100" step="0.1" data-b="${i}.1" value="${rate}" aria-label="Band ${i+1} rate"></td><td class="n">${t==null?'–':RM0(cum)}</td><td>${Y.brackets.length>2&&!last?`<button type="button" class="x" data-cfg="del-${i}">Remove</button>`:''}</td></tr>`}).join('');
+ const cin=(k,lab,v)=>`<label class="fld"><span class="fl">${lab}</span><input class="cin" type="number" min="0" step="any" data-y="${k}" value="${v}"></label>`;
+ $('#tr-cfg').innerHTML=`<p class="hint" style="font-size:15px;margin-top:14px">Editing <b>${esc(Y.name)}</b> (${esc(Y.status)}${Y.edited?', edited':''}). ${esc(Y.note||'')}</p>
+ <div class="cfgg"><div><h3>Resident tax bands</h3><div class="scroll"><table class="bt"><thead><tr><th>From (RM)</th><th>Up to (RM)</th><th>Rate %</th><th>Tax at top</th><th></th></tr></thead><tbody>${br}</tbody></table></div>
+ <button type="button" class="sbtn" data-cfg="add" style="margin-top:10px">Add band</button>
+ <h3>Rebates and non-residents</h3><div class="grid">${cin('reb.max','Rebate if chargeable income up to (RM)',Y.reb.max)}${cin('reb.self','Individual rebate (RM)',Y.reb.self)}${cin('reb.spouse','Spouse rebate, joint (RM)',Y.reb.spouse)}${cin('nonRes','Non-resident flat rate (%)',Y.nonRes)}</div></div>
+ <div><h3>Relief limits (RM)</h3><div class="grid lim">${LM.map(([k,l])=>cin('L.'+k,l,Y.L[k]??0)).join('')}</div></div></div>
+ <div class="cfga">${PRESETS[S.ya]?'<button type="button" class="sbtn" data-cfg="restore">Restore published values</button>':'<button type="button" class="sbtn" data-cfg="rmyear">Delete this year</button>'}
+ <label class="fld"><span class="fl">New year</span><input class="cin" id="tr-newy" type="number" min="2000" max="2100" placeholder="${(Y.year||2026)+1}"></label><button type="button" class="sbtn" data-cfg="dup">Copy these settings as a new year</button></div>`;
+}
+const cfgEl=$('#tr-cfg');
+cfgEl.addEventListener('input',e=>{const t=e.target,Y=years[S.ya];const v=parseFloat(t.value);if(!Number.isFinite(v))return;
+ if(t.dataset.b){const [i,j]=t.dataset.b.split('.').map(Number);Y.brackets[i][j]=v}
+ else if(t.dataset.y){const [a,b]=t.dataset.y.split('.');if(b)Y[a][b]=v;else Y[a]=v}else return;
+ Y.edited=true;saveYears();update()});
+cfgEl.addEventListener('change',e=>{if(e.target.dataset.b){const Y=years[S.ya];const last=Y.brackets.pop();Y.brackets.sort((a,b)=>a[0]-b[0]);Y.brackets.push(last);saveYears();renderCfg();update()}});
+cfgEl.addEventListener('click',e=>{const a=e.target.closest('[data-cfg]');if(!a)return;const k=a.dataset.cfg,Y=years[S.ya];
+ if(k==='add'){const n=Y.brackets.length,prev=n>1?Y.brackets[n-2][0]:0;Y.brackets.splice(n-1,0,[prev*2||10000,Y.brackets[n-1][1]]);Y.edited=true}
+ else if(k.startsWith('del-')){Y.brackets.splice(+k.slice(4),1);Y.edited=true}
+ else if(k==='restore'){years[S.ya]=clone(PRESETS[S.ya]);toast('Published values restored.')}
+ else if(k==='rmyear'){delete years[S.ya];S.ya='2026';fillYA();toast('Custom year deleted.')}
+ else if(k==='dup'){const ny=String(parseInt($('#tr-newy').value||((Y.year||2026)+1),10));if(!/^\d{4}$/.test(ny)){toast('Enter a four-digit year.');return}if(years[ny]){toast(`YA ${ny} already exists. Pick it from the year menu.`);return}
+  const c=clone(Y);Object.assign(c,{name:'YA '+ny,year:+ny,status:'Custom',custom:true,edited:false,note:`Copied from ${Y.name}. Update the bands and limits to the gazetted values for YA ${ny}.`});years[ny]=c;S.ya=ny;fillYA();toast(`YA ${ny} created from ${Y.name}.`)}
+ saveYears();renderCfg();update()});
+
+/* ---------- Events ---------- */
+const form=$('#tr-form');
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.k){const k=t.dataset.k;setK(k,t.type==='checkbox'?t.checked:t.value);const ak={annual:'annual',epf:'epf','r.socso':'socso'}[k];if(ak)S.man[ak]=t.value!=='';if(k==='monthly'||k==='bonus'||k==='months')S.man.annual=false;if(k==='marital'&&S.marital!=='married')S.assess='separate'}
+ else if(t.dataset.c){const i=+t.closest('.kid').dataset.i;S.kids[i][t.dataset.c]=t.type==='checkbox'?t.checked:t.value}
+ else return;update()});
+form.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,sec=b.closest('.sec'),id=sec&&sec.dataset.sec;
+ if(a==='tog'){S.open=S.open.includes(id)?S.open.filter(x=>x!==id):[...S.open,id];applyOpen();save();return}
+ if(a==='done'){S.done[id]=!S.done[id];if(S.done[id]){const i=SECS.findIndex(s=>s[0]===id);S.open=S.open.filter(x=>x!==id);const nx=SECS[i+1];if(nx&&!S.open.includes(nx[0]))S.open.push(nx[0]);applyOpen();const h=sec.querySelector('.sh');h.scrollIntoView({block:'nearest'});}}
+ if(a==='auto'){const f=b.dataset.f;S.man[f]=false;if(f==='socso')S.r.socso='';else S[f]=''}
+ if(a==='kid+'){S.kids.push({age:'',edu:'none',oku:false,share:'100'});renderKids();const ins=$$('#tr-kids [data-c="age"]');ins[ins.length-1].focus()}
+ if(a==='kid-'&&S.kids.length){S.kids.pop();renderKids()}
+ if(a==='rmkid'){S.kids.splice(+b.closest('.kid').dataset.i,1);renderKids()}
+ update()});
+$('#tr-ya').addEventListener('change',e=>{S.ya=e.target.value;renderCfg();update()});
+// In-module links scroll to their section without putting a hash in the app's address
+ROOT.addEventListener('click',e=>{const a=e.target.closest('a[href^="#tr-"]');if(!a)return;const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+
+/* ---------- Summary, export, print ---------- */
+const DISC='Estimate only. Results are subject to LHDN rules and the conditions of each relief; LHDN’s assessment is final. Not affiliated with LHDN.';
+function summaryRows(o){
+ const r=[['Assessment year',`${o.Y.name} (${o.Y.status})`],['Tax residency',o.c.res?'Resident':'Non-resident'],['Assessment',o.c.joint?'Joint':'Individual / separate'],['Employment income',o.empInc],['Other taxable income',o.other]];
+ if(o.spAdd)r.push(['Spouse income (joint)',o.spAdd]);
+ r.push(['Annual taxable income',o.agg],['EPF contribution used',o.c.epf]);if(o.don)r.push(['Approved gifts deducted',o.don]);
+ for(const d of RD){const x=o.R[d.id];if(x.claim>0)r.push([`Relief: ${d.id==='other'?(S.r.otherLabel||'Other')+' (unverified)':d.name}`,x.claim])}
+ r.push(['Total relief claimed',o.cl],['Maximum relief you qualify for',o.mx],['Chargeable income',o.ch],['Income tax',o.tax],['Rebates',o.reb],['Your tax for the year',o.net],['Tax already deducted (PCB and CP500)',o.paid],[o.bal<0?'Tax refund you get back':o.bal>0?'Tax you still need to pay':'Nothing to pay, no refund',Math.abs(o.bal)]);
+ return r;
+}
+const txt=o=>`Malaysia income tax estimate\n`+summaryRows(o).map(([a,v])=>`${a}: ${typeof v==='number'?RM(v).replace(/ /g,' '):v}`).join('\n')+`\n\n${DISC}`;
+const csv=o=>'Item,Value\n'+summaryRows(o).map(([a,v])=>`"${String(a).replace(/"/g,'""')}",${typeof v==='number'?v.toFixed(2):`"${String(v).replace(/"/g,'""')}"`}`).join('\n')+`\n"Note","${DISC.replace(/"/g,'""')}"\n`;
+function printable(o){
+ const rows=summaryRows(o).map(([a,v])=>`<tr><td>${esc(a)}</td><td>${esc(typeof v==='number'?RM(v):v)}</td></tr>`).join('');
+ return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tax estimate ${esc(o.Y.name)}<\/title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet"><style>body{font:14px/1.5 "DM Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:32px;color:#111}h1{font:700 22px/1.2 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 4px}table{border-collapse:collapse;width:100%;max-width:720px;margin-top:16px}td{padding:6px 8px;border-bottom:1px solid #ddd}td:last-child{text-align:right;white-space:nowrap}.d{color:#555;font-size:12px;max-width:720px;margin-top:16px}<\/style><\/head><body><h1>Malaysia income tax estimate, ${esc(o.Y.name)}<\/h1><div>Prepared ${esc(new Date().toLocaleDateString('en-MY',{day:'numeric',month:'long',year:'numeric'}))}<\/div><table>${rows}<\/table><p class="d">${esc(DISC)} References: hasil.gov.my, mytax.hasil.gov.my.<\/p><\/body><\/html>`;
+}
+function toast(m){const t=$('#tr-toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3200)}
+async function copyText(s,msg){try{await navigator.clipboard.writeText(s);toast(msg)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();toast(ok?msg:'Copy was blocked here. Select the figures on the page instead.')}}
+// CSV: a file download; where the browser refuses one, the CSV goes to the clipboard instead
+function saveBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+function downloadFile(name,data,type,fallback){
+ try{saveBlob(new Blob(['﻿'+data],{type}),name);toast('Saved '+name)}
+ catch(e){fallback()}
+}
+
+/* ---------- Report image ---------- */
+// The report drawn on a canvas in the current theme's colours: result, income split, ledger, key figures and the
+// reliefs claimed. It is drawn on a tall sheet and cut to the height actually used.
+function drawReport(o){
+ const cs=getComputedStyle(ROOT),v=n=>cs.getPropertyValue(n).trim();
+ const C={bg:v('--pan'),ink:v('--ink'),mut:v('--mut'),line:v('--line'),soft:v('--soft'),teal:v('--teal'),cla:v('--cla'),rel:v('--c-rel'),ch:v('--c-ch'),tx:v('--c-tx'),ssoft:v('--ssoft'),tsoft:v('--tsoft'),csoft:v('--csoft')};
+ const W=880,P=40,SC=2,MAXH=3000,FH='"Space Grotesk",system-ui,sans-serif',FN='"DM Sans",system-ui,sans-serif';
+ const sheet=document.createElement('canvas');sheet.width=W*SC;sheet.height=MAXH*SC;
+ const x=sheet.getContext('2d');x.scale(SC,SC);x.textBaseline='alphabetic';
+ const f=(w,s,fam=FN)=>`${w} ${s}px ${fam}`;
+ const text=(t,X,Y,font,color,align='left')=>{x.font=font;x.fillStyle=color;x.textAlign=align;x.fillText(t,X,Y)};
+ const fit=(t,mw)=>{if(x.measureText(t).width<=mw)return t;while(t.length>1&&x.measureText(t+'…').width>mw)t=t.slice(0,-1);return t.trimEnd()+'…'};
+ const wrap=(t,mw)=>{const out=[];let cur='';for(const w of t.split(' ')){const n=cur?cur+' '+w:w;if(cur&&x.measureText(n).width>mw){out.push(cur);cur=w}else cur=n}if(cur)out.push(cur);return out};
+ const box=(X,Y,w,h,r,fill)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);x.fillStyle=fill;x.fill()};
+ const rule=Y=>{x.fillStyle=C.line;x.fillRect(P,Y,W-2*P,1)};
+ const heading=(t,Y)=>text(t,P,Y,f(700,17,FH),C.ink);
+ x.fillStyle=C.bg;x.fillRect(0,0,W,MAXH);
+ const R=W-P,{refund,pay,empty,lab}=outcome(o);
+ let y=P;
+ // Header: title, assessment year and status
+ text('Malaysia income tax estimate',P,y+22,f(700,24,FH),C.ink);
+ const st=o.Y.status==='Official'?'Official rates':o.Y.status==='Proposed'?'Proposed, not law':'Custom rates',off=o.Y.status==='Official';
+ x.font=f(700,12);const tw=x.measureText(st).width+20;box(R-tw,y+4,tw,24,12,off?C.tsoft:C.csoft);text(st,R-10,y+20,f(700,12),off?C.teal:C.cla,'right');
+ y+=48;
+ text([o.Y.name,o.c.res?'Resident':'Non-resident',o.c.joint?'Joint assessment':'',`Prepared ${new Date().toLocaleDateString('en-MY',{day:'numeric',month:'long',year:'numeric'})}`].filter(Boolean).join('  ·  '),P,y,f(500,14),C.mut);
+ y+=22;rule(y);y+=36;
+ // The result
+ text(lab,P,y,f(700,16),C.ink);y+=52;
+ text(RM(Math.abs(o.bal)),P,y,f(700,48),refund?C.teal:pay?C.cla:C.ink);y+=30;
+ const eq=empty?'No income entered yet.':!o.paid?(pay?`One-time payment when you file in ${o.Y.year+1}.`:'No tax due.'):`Tax ${RM(o.net)} − PCB ${RM(o.paid)}`+(refund?'  ·  refunded after you file':pay?'  ·  paid once when you file':'');
+ text(eq,P,y,f(500,14),C.mut);y+=30;
+ // Income split: sheltered by reliefs, chargeable and kept, tax
+ if(o.tot){
+  const rel=Math.min(o.cl,o.tot),tx=Math.min(o.net,o.tot),kept=Math.max(0,o.tot-rel-tx),bw=W-2*P,bh=26;
+  const tile=document.createElement('canvas');tile.width=tile.height=8;const tc=tile.getContext('2d');tc.fillStyle=C.ssoft;tc.fillRect(0,0,8,8);tc.strokeStyle=C.rel;tc.globalAlpha=.6;tc.lineWidth=2;tc.beginPath();tc.moveTo(0,8);tc.lineTo(8,0);tc.moveTo(-2,2);tc.lineTo(2,-2);tc.moveTo(6,10);tc.lineTo(10,6);tc.stroke();
+  x.save();x.beginPath();if(x.roundRect)x.roundRect(P,y,bw,bh,8);else x.rect(P,y,bw,bh);x.clip();
+  let bx=P;for(const [val,fill] of [[rel,x.createPattern(tile,'repeat')],[kept,C.ch],[tx,C.tx]]){const w=val/o.tot*bw;x.fillStyle=fill;x.fillRect(bx,y,w,bh);bx+=w}
+  x.restore();y+=bh+24;
+  let lx=P;for(const [t,c,val] of [['Sheltered by reliefs',C.rel,rel],['Chargeable, kept',C.ch,kept],['Tax',C.tx,tx]]){box(lx,y-10,10,10,3,c);const s=`${t} ${RM0(val)}`;text(s,lx+16,y,f(500,13),C.mut);x.font=f(500,13);lx+=16+x.measureText(s).width+24}
+  y+=24;
+ }
+ // Ledger
+ y+=18;heading('How it adds up',y);y+=14;
+ for(const [a,val,s,t] of ledgerRows(o)){
+  rule(y);const h=s?52:40;
+  x.font=f(t?700:500,15);text(fit(a,W-2*P-200),P,y+25,f(t?700:500,15),C.ink);
+  text(RM(val),R,y+25,f(t?700:500,15),C.ink,'right');
+  if(s){x.font=f(400,13);text(fit(s,W-2*P-200),P,y+43,f(400,13),C.mut)}
+  y+=h;
+ }
+ rule(y);y+=20;
+ // Key figures
+ const gw=(W-2*P-24)/3;
+ [[`${o.eff.toFixed(2)}%`,'Effective rate on total income'],[`${o.marg}%`,'Your top band'],[RM0(o.save1k),'Tax saved per extra RM1,000 of relief']].forEach(([big,small],i)=>{const bx=P+i*(gw+12);box(bx,y,gw,68,10,C.soft);text(big,bx+14,y+30,f(700,20),C.ink);x.font=f(500,12);text(fit(small,gw-28),bx+14,y+52,f(500,12),C.mut)});
+ y+=68;
+ // Reliefs claimed
+ const used=RD.filter(d=>o.R[d.id].claim>0).sort((a,b)=>o.R[b.id].claim-o.R[a.id].claim);
+ if(used.length){
+  y+=40;heading('Reliefs claimed',y);
+  text(`${RM0(Math.min(o.cl,o.tot))} used of ${RM0(o.mx)} you qualify for`,R,y,f(500,13),C.mut,'right');y+=12;
+  for(const d of used){
+   const r=o.R[d.id],p=r.max?Math.min(1,r.claim/r.max):1,nm=d.id==='other'?(S.r.otherLabel||'Other relief')+' (unverified)':d.name;
+   y+=26;x.font=f(500,14);text(fit(nm,W-2*P-190),P,y,f(500,14),C.ink);text(`${RM0(r.claim)} / ${RM0(r.max)}`,R,y,f(600,14),C.ink,'right');
+   y+=9;box(P,y,W-2*P,6,3,C.soft);if(p>0)box(P,y,Math.max(6,(W-2*P)*p),6,3,p>=.999&&!d.auto?C.cla:C.teal);y+=6;
+  }
+ }
+ // Disclaimer
+ y+=30;rule(y);y+=24;x.font=f(400,12);
+ for(const line of wrap(DISC+' Figures from the Malaysia tax relief calculator; claims need receipts and must meet each relief’s conditions.',W-2*P)){text(line,P,y,f(400,12),C.mut);y+=17}
+ y=Math.min(MAXH,y+P-17);
+ const out=document.createElement('canvas');out.width=W*SC;out.height=Math.ceil(y*SC);
+ out.getContext('2d').drawImage(sheet,0,0);
+ return out;
+}
+// Swaps a button's icon for a tick for a moment after it has done its job
+function flashDone(btn){const i=btn.querySelector('i'),was=btn.dataset.icon||(btn.dataset.icon=i.className);clearTimeout(btn._done);btn.classList.add('ok');i.className='fa-solid fa-check';btn._done=setTimeout(()=>{btn.classList.remove('ok');i.className=was},1800)}
+// Copies the report picture; where a browser can't put images on the clipboard, it downloads the PNG instead
+async function copyReportImage(btn){
+ let image;
+ try{const cv=drawReport(O);
+  // Handed over as a promise so Safari still sees the click that asked for it
+  image=new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('The image could not be encoded')),'image/png'))}
+ catch(e){console.error(e);toast('The report image could not be made.');return}
+ try{
+  if(!window.ClipboardItem||!navigator.clipboard?.write)throw new Error('Copying images is not supported here');
+  await navigator.clipboard.write([new ClipboardItem({'image/png':image})]);
+  flashDone(btn);toast('Report copied as an image. Paste it into a chat, email or document.');
+ }catch(err){
+  console.warn('Copying the report image failed; downloading it instead.',err);
+  try{saveBlob(await image,fn('png'));flashDone(btn);toast('This browser cannot copy images, so the report was downloaded instead.')}
+  catch(e){console.error(e);toast('The report image could not be copied or saved.')}
+ }
+}
+// Print: the one-page summary is printed from a hidden frame, so only the summary goes to the printer, not the whole app
+function printSummary(o){
+ const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+ f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+ const done=()=>setTimeout(()=>f.remove(),1000);
+ f.onload=()=>{setTimeout(()=>{try{const w=f.contentWindow;w.addEventListener('afterprint',done);w.focus();w.print();setTimeout(done,60000)}catch(e){f.remove();toast('Printing was blocked here. Use Copy summary or Export CSV instead.')}},300)};
+ f.srcdoc=printable(o);document.body.appendChild(f);
+}
+const fn=ext=>`Tax-estimate-${O.Y.name.replace(/\s+/g,'')}.${ext}`;
+$('#tr-copy').addEventListener('click',()=>copyText(txt(O),'Summary copied.'));
+$('#tr-img').addEventListener('click',e=>copyReportImage(e.currentTarget));
+$('#tr-csv').addEventListener('click',()=>downloadFile(fn('csv'),csv(O),'text/csv;charset=utf-8',()=>copyText(csv(O),'Downloads are not available here, so the CSV was copied instead.')));
+$('#tr-prt').addEventListener('click',()=>printSummary(O));
+// Reset asks twice: the first tap arms it (red, with its tooltip held open), a second tap within 3.5 s clears everything
+const rb=$('#tr-reset');let armed=0;
+const setHint=(b,t)=>{b.dataset.hint=t;b.setAttribute('aria-label',t)};
+const disarm=()=>{clearTimeout(armed);armed=0;rb.classList.remove('armed');setHint(rb,'Reset all inputs')};
+rb.addEventListener('click',()=>{if(!armed){armed=setTimeout(disarm,3500);rb.classList.add('armed');setHint(rb,'Tap again to clear all');return}
+ disarm();S=Object.assign(BLANK(),{ya:S.ya});fillForm();update();toast('All inputs cleared.')});
+rb.addEventListener('blur',()=>{if(armed)disarm()});
+
+/* ---------- Charts ---------- */
+const tipEl=$('#tr-tip'),chEl=$('#tr-charts'),csvg=$('#tr-csvg');
+function showTip(t,x,y){tipEl.textContent=t;tipEl.hidden=false;const r=tipEl.getBoundingClientRect();let L=x+14,T=y+14;if(L+r.width>innerWidth-8)L=x-r.width-14;if(T+r.height>innerHeight-8)T=y-r.height-14;tipEl.style.left=Math.max(8,L)+'px';tipEl.style.top=Math.max(8,T)+'px'}
+function hideTip(){tipEl.hidden=true}
+chEl.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(t)showTip(t.dataset.tip,e.clientX,e.clientY);else if(!e.target.closest('#tr-csvg'))hideTip()});
+chEl.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-tip]');if(t)showTip(t.dataset.tip,e.clientX,e.clientY)});
+chEl.addEventListener('pointerleave',hideTip);
+chEl.addEventListener('focusin',e=>{const t=e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();showTip(t.dataset.tip,r.left+r.width/2,r.bottom)}});
+chEl.addEventListener('focusout',hideTip);
+addEventListener('scroll',hideTip,{passive:true});
+const pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'0%';
+const niceStep=raw=>{const p=10**Math.floor(Math.log10(raw||1)),f=raw/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p};
+const kfmt=v=>v>=1e6?`RM ${+(v/1e6).toFixed(2)}m`:v>=1000?`RM ${+(v/1000).toFixed(v%1000?1:0)}k`:`RM ${Math.round(v)}`;
+function wfall(el,steps,empty){
+ if(!steps.length){el.innerHTML=`<p class="hint">${empty}</p>`;return}
+ let lo=0,hi=0;for(const x of steps){lo=Math.min(lo,x.a,x.b);hi=Math.max(hi,x.a,x.b)}
+ const sp=(hi-lo)||1,X=v=>(v-lo)/sp*100;
+ el.innerHTML=steps.map(x=>{const a=Math.min(x.a,x.b),b=Math.max(x.a,x.b),v=x.b-x.a;
+  const val=x.disp||(x.tot?RM0(x.b):(v<0?'− ':'+ ')+RM0(Math.abs(v)));
+  return `<div class="wr${x.tot?' tot':''}" tabindex="0" data-tip="${esc(x.tip)}"><span class="wl">${x.l}</span><span class="wt">${lo<0?`<span class="z" style="left:${X(0)}%"></span>`:''}<i class="${x.k}" style="left:${X(a)}%;width:${X(b)-X(a)}%"></i></span><span class="wv">${val}</span></div>`}).join('');
+}
+function simAt(o,x){
+ const T=JSON.parse(JSON.stringify(S)),fixed=o.other+o.spAdd,emp=Math.max(0,x-fixed);
+ if(!S.man.annual&&o.empInc>0){const f=emp/o.empInc;T.monthly=String(num(S.monthly)*f);T.bonus=String(num(S.bonus)*f)}
+ else{T.man=Object.assign({},S.man,{annual:true});T.annual=String(emp)}
+ const r=compute(T);return {x:r.agg,y:r.net,ch:r.ch,eff:r.eff,m:r.marg,cl:Math.min(r.cl,r.tot)};
+}
+let CUR=null,G=null;
+function drawCurve(){
+ const s=csvg,W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ if(!CUR){G=null;s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Enter your income to draw this chart.</text>`;return}
+ const d=CUR,m={l:62,r:20,t:24,b:32},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ let ymax=Math.max(...d.pts.map(p=>p.y),1);const ys=niceStep(ymax/4);ymax=Math.ceil(ymax/ys)*ys;
+ const X=v=>m.l+v/d.xmax*iw,Y=v=>m.t+ih-v/ymax*ih;
+ let g='';
+ for(let v=0;v<=ymax+1e-6;v+=ys)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${kfmt(v)}</text>`;
+ let i=0;for(let v=0;v<=d.xmax+1e-6;v+=d.step,i++){if(W<520&&i%2)continue;g+=`<text x="${X(v)}" y="${H-10}" text-anchor="${v===0?'start':v>=d.xmax-1e-6?'end':'middle'}">${kfmt(v)}</text>`}
+ const P=d.pts.map(p=>`${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`);
+ g+=`<path d="M${X(d.pts[0].x)},${Y(0)}L${P.join('L')}L${X(d.pts[d.pts.length-1].x)},${Y(0)}Z" fill="var(--c-tx)" opacity=".12"/>`;
+ g+=`<path d="M${P.join('L')}" fill="none" stroke="var(--c-tx)" stroke-width="2" stroke-linejoin="round"/>`;
+ const yx=X(d.you.x),yy=Y(d.you.y),right=yx<W-150,ly=yy-12<m.t+8?yy+20:yy-12;
+ g+=`<line x1="${yx}" x2="${yx}" y1="${yy}" y2="${Y(0)}" stroke="var(--mut)" stroke-dasharray="3 3"/><circle cx="${yx}" cy="${yy}" r="6" fill="var(--c-tx)" stroke="var(--pan)" stroke-width="2"/><text class="yl" x="${right?yx+10:yx-10}" y="${ly}" text-anchor="${right?'start':'end'}">You: ${esc(RM0(d.you.y))}</text>`;
+ g+=`<line id="tr-cx" y1="${m.t}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1" opacity=".5" visibility="hidden"/><circle id="tr-cd" r="5" fill="var(--c-tx)" stroke="var(--pan)" stroke-width="2" visibility="hidden"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
+ s.innerHTML=g;G={m,iw,X,Y};
+}
+function curveHover(e){
+ if(!G||!CUR)return;const r=csvg.getBoundingClientRect(),px=e.clientX-r.left;
+ const v=Math.max(0,Math.min(CUR.xmax,(px-G.m.l)/G.iw*CUR.xmax));let best=CUR.pts[0];
+ for(const p of CUR.pts)if(Math.abs(p.x-v)<Math.abs(best.x-v))best=p;
+ const cx=csvg.querySelector('#tr-cx'),cd=csvg.querySelector('#tr-cd');
+ cx.setAttribute('x1',G.X(best.x));cx.setAttribute('x2',G.X(best.x));cx.setAttribute('visibility','visible');
+ cd.setAttribute('cx',G.X(best.x));cd.setAttribute('cy',G.Y(best.y));cd.setAttribute('visibility','visible');
+ showTip(`Income ${RM0(best.x)}\nReliefs used ${RM0(best.cl)}\nChargeable ${RM0(best.ch)}\nYour tax ${RM(best.y)}\nEffective rate ${best.eff.toFixed(2)}%, top band ${best.m}%`,e.clientX,e.clientY);
+}
+csvg.addEventListener('pointermove',curveHover);csvg.addEventListener('pointerdown',curveHover);
+csvg.addEventListener('pointerleave',()=>{hideTip();if(G){csvg.querySelector('#tr-cx')?.setAttribute('visibility','hidden');csvg.querySelector('#tr-cd')?.setAttribute('visibility','hidden')}});
+// The tab starts hidden at 0 x 0; the observer draws the curve once the tab is opened and it has a size
+if('ResizeObserver' in window){const curveRO=new ResizeObserver(()=>drawCurve());curveRO.observe(csvg)}
+const GR=[['rfam','Individual and family'],['rins','EPF, insurance, retirement'],['rmed','Medical and disability'],['redu','Education, lifestyle, sports'],['rkid','Childcare and SSPN'],['roth','Home, tourism, other']];
+let chq=0;function queueCharts(o){cancelAnimationFrame(chq);chq=requestAnimationFrame(()=>renderCharts(o))}
+function renderCharts(o){
+ const has=o.agg>0,relU=Math.min(o.cl,o.tot);
+ // 1. income to chargeable
+ const w1=[];let run=0;
+ const add=(l,v,k,tip)=>{if(v>0){w1.push({l,a:run,b:run+v,k,tip});run+=v}};
+ const sub=(l,v,k,tip)=>{if(v>0){w1.push({l,a:run,b:run-v,k,tip});run-=v}};
+ if(has){
+  add('Employment',o.empInc,'k-inc',`Employment income ${RM(o.empInc)}\n${pc(o.empInc,o.agg)} of total income`);
+  add('Other income',o.other,'k-inc',`Other taxable income ${RM(o.other)}`);
+  add('Spouse (joint)',o.spAdd,'k-inc',`Spouse’s income added under joint assessment ${RM(o.spAdd)}`);
+  sub('Approved gifts',o.don,'k-gift',`Approved gifts deducted ${RM(o.don)}`);
+  const top=RD.map(d=>[d.id==='other'?(S.r.otherLabel||'Other relief'):d.name,o.R[d.id].claim]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([n,v])=>`${n}: ${RM0(v)}`).join('\n');
+  sub('Reliefs',relU,'k-rel',`Reliefs used ${RM(relU)} (${pc(relU,o.agg)} of income)${top?'\n'+top:''}`);
+  w1.push({l:'Chargeable',a:0,b:o.ch,k:'k-ch',tot:1,tip:`Chargeable income ${RM(o.ch)}\nThe amount taxed band by band`});
+ }
+ wfall($('#tr-wf1'),w1,'Enter your income to draw this chart.');
+ $('#tr-c1s').textContent=has?`Reliefs${o.don?' and gifts':''} take ${RM0(relU+o.don)} (${pc(relU+o.don,o.agg)}) off your ${RM0(o.agg)} income, leaving ${RM0(o.ch)} to be taxed.`:'Shows how reliefs bring your income down to the amount that is taxed.';
+ // 2. tax to balance
+ const w2=[];
+ if(has||o.paid){
+  w2.push({l:'Income tax',a:0,b:o.tax,k:'k-tx',tot:1,tip:`Income tax ${RM(o.tax)}\nOn chargeable income ${RM0(o.ch)}, top band ${o.marg}%`});
+  let r2=o.tax;
+  if(o.reb>0){w2.push({l:'Rebates',a:r2,b:r2-o.reb,k:'k-reb',tip:`Rebates ${RM(o.reb)}\n`+[o.rSelf&&`Individual ${RM0(o.rSelf)}`,o.rSp&&`Spouse ${RM0(o.rSp)}`,o.rZ&&`Zakat ${RM(o.rZ)}`,o.rL&&`Departure levy ${RM(o.rL)}`].filter(Boolean).join('\n')});r2-=o.reb}
+  w2.push({l:'Your tax',a:0,b:o.net,k:'k-tx',tot:1,tip:`Your tax for the year ${RM(o.net)}\nEffective rate ${o.eff.toFixed(2)}% of total income`});
+  if(o.paid>0)w2.push({l:'Already deducted',a:o.net,b:o.net-o.paid,k:'k-ch',tip:`Tax already deducted from your salary (PCB) ${RM(o.paid)}`});
+  const ref=o.bal<0;
+  w2.push({l:ref?'Refund to you':'Still to pay',a:0,b:o.bal,k:ref?'k-ch':'k-tx',tot:1,disp:RM0(Math.abs(o.bal)),tip:ref?`Tax refund you get back ${RM(-o.bal)}\nMore tax was deducted than you owe`:`Tax you still need to pay ${RM(o.bal)}\nPaid once, when you file`});
+ }
+ wfall($('#tr-wf2'),w2,'Enter your income to draw this chart.');
+ $('#tr-c2s').textContent=!has&&!o.paid?'Shows how rebates and PCB settle your tax.':o.bal<-.004?`${RM0(o.paid)} was already deducted from your salary but your tax is only ${RM0(o.net)}, so you get ${RM0(-o.bal)} back.`:o.bal>.004?`Your tax is ${RM0(o.net)}${o.paid?` and ${RM0(o.paid)} was already deducted`:''}, so you still need to pay ${RM0(o.bal)}, once, when you file.`:'The tax already deducted matches your tax exactly.';
+ // 3. curve
+ if(has){
+  const fixed=o.other+o.spAdd;let xmax=Math.max(o.agg*2,60000);const st=niceStep(xmax/5);xmax=Math.ceil(xmax/st)*st;
+  const N=72,pts=[];for(let i=0;i<=N;i++)pts.push(simAt(o,fixed+(xmax-fixed)*i/N));
+  pts.push(simAt(o,o.agg));pts.sort((a,b)=>a.x-b.x);
+  CUR={pts,xmax,step:st,you:{x:o.agg,y:o.net}};
+  const dbl=simAt(o,o.agg*2);
+  $('#tr-c3s').textContent=`Each point reruns the calculation at that income with your current reliefs${S.emp==='employee'?' (EPF and SOCSO estimates scale with salary)':''}. Doubling your income to ${RM0(dbl.x)} would raise your tax from ${RM0(o.net)} to ${RM0(dbl.y)}.`;
+ }else{CUR=null;$('#tr-c3s').textContent='Shows how your tax would change if your income went up or down.'}
+ drawCurve();
+ // 4. relief by category
+ const rows=GR.map(([id,n])=>{const ds=RD.filter(d=>d.sec===id);return {n,mx:ds.reduce((a,d)=>a+o.R[d.id].max,0),cl:ds.reduce((a,d)=>a+o.R[d.id].claim,0),items:ds.filter(d=>o.R[d.id].claim>0).map(d=>`${d.id==='other'?(S.r.otherLabel||'Other relief'):d.name}: ${RM0(o.R[d.id].claim)}`)}});
+ const MM=Math.max(...rows.map(r=>Math.max(r.mx,r.cl)),1),tm=rows.reduce((a,r)=>a+r.mx,0),tc=rows.reduce((a,r)=>a+r.cl,0);
+ $('#tr-relc').innerHTML=!o.c.res?'<p class="hint">Non-residents cannot claim personal reliefs.</p>':rows.map(r=>`<div class="bu" tabindex="0" data-tip="${esc(`${r.n}\nClaimed ${RM0(r.cl)} of ${RM0(r.mx)} available (${pc(r.cl,r.mx)})`+(r.items.length?'\n'+r.items.join('\n'):'\nNothing claimed yet'))}"><span>${r.n}</span><span class="bt2"><i class="tr k-tr" style="width:${Math.max(r.mx,r.cl)/MM*100}%"></i><i class="fl" style="width:${r.cl/MM*100}%"></i></span><span class="wv">${RM0(r.cl)}<small> / ${RM0(r.mx)}</small></span></div>`).join('');
+ $('#tr-c4s').textContent=o.c.res?`You are using ${RM0(tc)} of the ${RM0(tm)} in reliefs you qualify for (${pc(tc,tm)}).`:'';
+ // table view
+ const tr=(a,v)=>`<tr><td>${esc(a)}</td><td>${esc(v)}</td></tr>`,hd=t=>`<tr class="sh2"><th colspan="2">${t}</th></tr>`;
+ let t=hd('From income to chargeable income')+(w1.length?w1.map(x=>tr(x.l,x.tot?RM(x.b):RM(x.b-x.a))).join(''):tr('No income entered','–'));
+ t+=hd('From income tax to what you owe')+(w2.length?w2.map(x=>tr(x.l,x.disp?RM(Math.abs(x.b)):x.tot?RM(x.b):RM(x.b-x.a))).join(''):tr('No income entered','–'));
+ t+=hd('Relief by category (claimed of available)')+rows.map(r=>tr(r.n,`${RM(r.cl)} of ${RM(r.mx)}`)).join('');
+ if(CUR){t+=hd('Your tax at other income levels');for(let v=CUR.step;v<=CUR.xmax+1e-6;v+=CUR.step){const p=simAt(o,v);t+=tr(`Income ${RM0(p.x)}`,`${RM(p.y)} (${p.eff.toFixed(2)}%)`)}}
+ $('#tr-ctab').innerHTML=`<table class="dt"><tbody>${t}</tbody></table>`;
+}
+
+/* ---------- Boot ---------- */
+function normalize(x){if(x&&x.sample)x=null;const b=BLANK();const s=Object.assign(b,x||{});s.man=Object.assign({annual:!!s.annualManual,epf:s.epf!==''&&s.epf!=null,socso:!!(s.r&&s.r.socso)},s.man||{});delete s.annualManual;delete s.sample;s.r=Object.assign({hBand:''},s.r||{});s.done=s.done||{};s.open=Array.isArray(s.open)?s.open:['personal'];s.kids=Array.isArray(s.kids)?s.kids:[];if(!years[s.ya])s.ya='2026';return s}
+S=normalize(store.get(KS));
+buildForm();fillYA();fillForm();renderCfg();update();
+// Phone: the result bar slides in once the summary card has scrolled out of view
+if('IntersectionObserver' in window){const mb=$('#tr-mbar');new IntersectionObserver(es=>{for(const en of es)mb.classList.toggle('on',!en.isIntersecting)}).observe($('#tr-sum'))}
 })();
     </script>
 </body>
